@@ -1,0 +1,15 @@
+{
+    "name": "bestmetal-landing",
+    "version": "1.0.0",
+    "description": "Лендинг «Ателье Нержавейки / BestMetal»",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "sass --watch src/scss/main.scss src/css/main.css",
+        "build": "sass src/scss/main.scss src/css/main.css --style=compressed --no-source-map",
+        "build:dev": "sass src/scss/main.scss src/css/main.css --style=expanded"
+    },
+    "devDependencies": {
+        "sass": "^1.77.0"
+    }
+}

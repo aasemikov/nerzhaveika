@@ -1,0 +1,52 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.btn {
+    @include font-primary(600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 34px;
+    border-radius: $radius;
+    border: 1px solid transparent;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        transform $transition,
+        background-color $transition,
+        border-color $transition,
+        color $transition,
+        box-shadow $transition;
+    will-change: transform;
+
+    &:active {
+        transform: scale(0.97);
+    }
+
+    &--primary {
+        background-color: $color-text;
+        color: #0b0d0f;
+
+        &:hover {
+            background-color: $color-steel-light;
+            box-shadow: 0 10px 30px rgba(244, 246, 248, 0.18);
+        }
+    }
+
+    &--ghost {
+        background-color: rgba(244, 246, 248, 0.04);
+        color: $color-text;
+        border-color: rgba(244, 246, 248, 0.32);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+
+        &:hover {
+            border-color: $color-text;
+            background-color: rgba(244, 246, 248, 0.1);
+        }
+    }
+}

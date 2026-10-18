@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="description" content="Ателье Нержавейки · BestMetal — премиальная мебель из нержавеющей стали под ключ." />
+    <title>Ателье Нержавейки · BestMetal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+
+    <header class="header" data-header>
+        <div class="header__container">
+            <a class="header__logo" href="#hero">Best<span>Metal</span></a>
+
+            <nav class="header__nav" aria-label="Основная навигация">
+                <a href="#works">Работы</a>
+                <a href="#services">Услуги</a>
+                <a href="#about">О нас</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+
+            <a class="header__phone" href="tel:+78125550000">+7 812 555-00-00</a>
+
+            <button class="header__burger" type="button" data-menu-toggle aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <nav class="header__menu" aria-label="Мобильное меню">
+            <a href="#works">Работы</a>
+            <a href="#services">Услуги</a>
+            <a href="#about">О нас</a>
+            <a href="#contacts">Контакты</a>
+            <a class="header__menu-phone" href="tel:+78125550000">+7 812 555-00-00</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+            <source src="./assets/video/hero-work.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__overlay" aria-hidden="true"></div>
+
+        <div class="hero__content">
+            <div class="hero__inner">
+                <p class="hero__eyebrow">Ателье мебели из нержавеющей стали</p>
+
+                <h1 class="hero__title">Нержавейка</h1>
+
+                <p class="hero__subtitle">
+                    Проектируем и производим мебель из нержавеющей стали под ключ —
+                    от первого эскиза до монтажа на объекте.
+                </p>
+
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="#works">Смотреть работы</a>
+                    <a class="btn btn--ghost" href="#contacts">Рассчитать стоимость</a>
+                </div>
+            </div>
+
+            <div class="hero__bottom">
+                <a class="hero__scroll" href="#works">
+                    <span class="hero__scroll-line" aria-hidden="true"></span>
+                    Листайте вниз
+                </a>
+                <div class="hero__meta">
+                    <span>Санкт-Петербург</span>
+                    <span class="hero__meta-dot" aria-hidden="true"></span>
+                    <span>Работаем по всей России</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

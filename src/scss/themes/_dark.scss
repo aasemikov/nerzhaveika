@@ -1,0 +1,10 @@
+@use '../abstracts/variables' as *;
+
+html {
+    background-color: $color-bg;
+}
+
+body {
+    background-color: $color-bg;
+    color: $color-text;
+}
