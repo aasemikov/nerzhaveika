@@ -8,6 +8,7 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
 
     &--visible {
         opacity: 1;
@@ -26,10 +27,9 @@
                 #ffffff 100%);
         background-size: 200% auto;
         animation: title-shine 14s linear infinite;
-        transform-origin: left;
         box-shadow: 0 0 12px rgba(244, 246, 248, 0.4),
             0 0 24px rgba(154, 165, 176, 0.3);
-        will-change: transform;
+        will-change: width;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -37,6 +37,7 @@
     }
 }
 
+// Скроллбар (WebKit / Chromium)
 ::-webkit-scrollbar {
     width: 6px;
     background-color: #0a0c0e;
@@ -54,4 +55,10 @@
 
 ::-webkit-scrollbar-track {
     background-color: rgba(244, 246, 248, 0.04);
+}
+
+// Скроллбар (Firefox)
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #9aa5b0 rgba(244, 246, 248, 0.04);
 }

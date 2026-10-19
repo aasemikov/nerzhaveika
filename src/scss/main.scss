@@ -1,8 +1,7 @@
 @use 'abstracts/variables' as v;
 @use 'abstracts/mixins' as m;
 
-@use "components/cursor";
-@use "components/scroll-progress";
+@use 'components/scroll-progress';
 @use 'themes/dark';
 @use 'base/reset';
 @use 'base/typography';
@@ -10,3 +9,4 @@
 @use 'components/buttons';
 @use 'layout/header';
 @use 'pages/hero';
+@use 'pages/placeholder';

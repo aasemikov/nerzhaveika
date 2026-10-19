@@ -1,0 +1,51 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.page {
+    background-color: $color-bg;
+}
+
+// Временные секции-заглушки: дают странице высоту для прокрутки,
+// пока основные блоки ещё не свёрстаны.
+.placeholder {
+    display: flex;
+    align-items: center;
+    min-height: 70svh;
+    border-top: 1px solid $color-line;
+
+    &__container {
+        @include container;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        padding-block: clamp(48px, 10vh, 120px);
+    }
+
+    &__index {
+        @include font-primary(500);
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: $color-steel;
+        white-space: nowrap;
+    }
+
+    &__title {
+        @include font-heading;
+        font-size: clamp(28px, 4vw, 56px);
+        text-transform: uppercase;
+        color: $color-text;
+    }
+
+    &__note {
+        margin: 0;
+        @include font-primary(400);
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: $color-text-muted;
+        white-space: nowrap;
+    }
+}

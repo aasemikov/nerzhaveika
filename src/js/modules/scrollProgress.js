@@ -35,5 +35,6 @@ export function initScrollProgress() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
     update();
 }
