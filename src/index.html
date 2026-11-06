@@ -87,171 +87,99 @@
 
     <main class="page">
 
-        <section class="works" id="works" aria-labelledby="works-title">
+        <section class="works" id="works" aria-labelledby="works-title" data-reveal>
             <div class="works__container">
                 <div class="works__heading">
                     <span class="works__index">01</span>
                     <h2 class="works__title" id="works-title">Работы</h2>
-                    <p class="works__note">Избранные проекты</p>
+                    <p class="works__note">Мебель и конструкции из нержавеющей стали</p>
                 </div>
 
-                <div
-                    class="works__slider"
-                    role="region"
-                    aria-roledescription="carousel"
-                    aria-label="Проекты ателье из нержавеющей стали"
-                    tabindex="0"
-                    data-works-slider>
+                <ul class="works__grid" aria-label="Галерея работ">
+                    <li class="works__cell works__cell--feature">
+                        <article class="work-card" tabindex="0">
+                            <figure class="work-card__media">
+                                <img
+                                    class="work-card__image"
+                                    src="./assets/images/product-1.png"
+                                    alt="Моечные ванны из нержавеющей стали с цельносварным корпусом"
+                                    loading="lazy"
+                                    decoding="async" />
+                            </figure>
 
-                    <div class="works__viewport" data-works-viewport>
-                        <ul class="works__track" id="works-track" data-works-track>
-                            <li
-                                class="works__slide is-active"
-                                role="group"
-                                aria-roledescription="slide"
-                                aria-label="Слайд 1 из 3"
-                                data-works-slide>
+                            <span class="work-card__num" aria-hidden="true">01</span>
 
-                                <article class="work-card">
-                                    <div class="work-card__media">
-                                        <img
-                                            class="work-card__image"
-                                            src="./assets/images/product-1.png"
-                                            alt="Откатные ворота из стали 09Г2С с порошковой покраской"
-                                            loading="lazy"
-                                            decoding="async" />
-                                    </div>
+                            <div class="work-card__overlay">
+                                <ul class="work-card__tags" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Сталь AISI 304</li>
+                                    <li class="work-card__tag">Аргонная сварка</li>
+                                </ul>
 
-                                    <div class="work-card__content">
-                                        <ul class="work-card__tags" aria-label="Марка стали и тип обработки">
-                                            <li class="work-card__tag">Сталь 09Г2С</li>
-                                            <li class="work-card__tag">Порошковая покраска</li>
-                                        </ul>
+                                <h3 class="work-card__title">Моечные ванны</h3>
+                                <p class="work-card__desc">
+                                    Изготовлено из высококачественной нержавеющей стали:
+                                    цельносварной корпус, гигиеничность и стойкость к коррозии.
+                                </p>
+                            </div>
+                        </article>
+                    </li>
 
-                                        <h3 class="work-card__title">Откатные ворота</h3>
-                                        <p class="work-card__desc">
-                                            Назначение — промышленная зона: конструкция рассчитана на интенсивную
-                                            эксплуатацию и защиту территории производства.
-                                        </p>
-                                        <p class="work-card__term">
-                                            <span class="work-card__term-label">Срок выполнения</span>
-                                            <span class="work-card__term-value">14 дней</span>
-                                        </p>
-                                    </div>
-                                </article>
-                            </li>
+                    <li class="works__cell">
+                        <article class="work-card" tabindex="0">
+                            <figure class="work-card__media">
+                                <img
+                                    class="work-card__image"
+                                    src="./assets/images/product-2.png"
+                                    alt="Нейтральное оборудование для кухни из нержавеющей стали"
+                                    loading="lazy"
+                                    decoding="async" />
+                            </figure>
 
-                            <li
-                                class="works__slide"
-                                role="group"
-                                aria-roledescription="slide"
-                                aria-label="Слайд 2 из 3"
-                                data-works-slide>
+                            <span class="work-card__num" aria-hidden="true">02</span>
 
-                                <article class="work-card">
-                                    <div class="work-card__media">
-                                        <img
-                                            class="work-card__image"
-                                            src="./assets/images/product-2.png"
-                                            alt="Лестничные ограждения из стали AISI 304 с лазерной резкой и шлифовкой"
-                                            loading="lazy"
-                                            decoding="async" />
-                                    </div>
+                            <div class="work-card__overlay">
+                                <ul class="work-card__tags" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Сталь AISI 430</li>
+                                    <li class="work-card__tag">Лазерная резка · ЧПУ</li>
+                                </ul>
 
-                                    <div class="work-card__content">
-                                        <ul class="work-card__tags" aria-label="Марка стали и тип обработки">
-                                            <li class="work-card__tag">Сталь AISI 304</li>
-                                            <li class="work-card__tag">Лазерная резка · шлифовка</li>
-                                        </ul>
+                                <h3 class="work-card__title">Нейтральное оборудование</h3>
+                                <p class="work-card__desc">
+                                    Нержавеющая сталь высокого качества: столы, полки и каркасы,
+                                    спроектированные под задачи вашей кухни.
+                                </p>
+                            </div>
+                        </article>
+                    </li>
 
-                                        <h3 class="work-card__title">Лестничные ограждения</h3>
-                                        <p class="work-card__desc">
-                                            Назначение — бизнес-центр: лаконичные ограждения лестничных маршей
-                                            с зеркальной полировкой поверхности.
-                                        </p>
-                                        <p class="work-card__term">
-                                            <span class="work-card__term-label">Срок выполнения</span>
-                                            <span class="work-card__term-value">21 день</span>
-                                        </p>
-                                    </div>
-                                </article>
-                            </li>
+                    <li class="works__cell">
+                        <article class="work-card" tabindex="0">
+                            <figure class="work-card__media">
+                                <img
+                                    class="work-card__image"
+                                    src="./assets/images/product-3.png"
+                                    alt="Гриль-зона из нержавеющей стали с порошковой покраской"
+                                    loading="lazy"
+                                    decoding="async" />
+                            </figure>
 
-                            <li
-                                class="works__slide"
-                                role="group"
-                                aria-roledescription="slide"
-                                aria-label="Слайд 3 из 3"
-                                data-works-slide>
+                            <span class="work-card__num" aria-hidden="true">03</span>
 
-                                <article class="work-card">
-                                    <div class="work-card__media">
-                                        <img
-                                            class="work-card__image"
-                                            src="./assets/images/product-3.png"
-                                            alt="Фасадные кассеты из стали 08пс с полимерным покрытием"
-                                            loading="lazy"
-                                            decoding="async" />
-                                    </div>
+                            <div class="work-card__overlay">
+                                <ul class="work-card__tags" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Порошковая покраска</li>
+                                    <li class="work-card__tag">Индивидуальный проект</li>
+                                </ul>
 
-                                    <div class="work-card__content">
-                                        <ul class="work-card__tags" aria-label="Марка стали и тип обработки">
-                                            <li class="work-card__tag">Сталь 08пс</li>
-                                            <li class="work-card__tag">Полимерное покрытие</li>
-                                        </ul>
-
-                                        <h3 class="work-card__title">Фасадные кассеты</h3>
-                                        <p class="work-card__desc">
-                                            Назначение — ТЦ «Меркурий»: фасадные кассеты с точным размерным
-                                            исполнением под витражное остекление.
-                                        </p>
-                                        <p class="work-card__term">
-                                            <span class="work-card__term-label">Срок выполнения</span>
-                                            <span class="work-card__term-value">30 дней</span>
-                                        </p>
-                                    </div>
-                                </article>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="works__nav">
-                        <button
-                            class="works__arrow works__arrow--prev"
-                            type="button"
-                            aria-label="Предыдущий проект"
-                            aria-controls="works-track"
-                            data-works-prev>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M15 5l-7 7 7 7" />
-                            </svg>
-                        </button>
-
-                        <div
-                            class="works__progress"
-                            role="progressbar"
-                            aria-label="Просмотр проектов"
-                            aria-valuemin="1"
-                            aria-valuemax="3"
-                            aria-valuenow="1"
-                            data-works-progress>
-                            <span class="works__progress-fill" data-works-fill></span>
-                        </div>
-
-                        <span class="works__counter" aria-hidden="true" data-works-counter>01 / 03</span>
-
-                        <button
-                            class="works__arrow works__arrow--next"
-                            type="button"
-                            aria-label="Следующий проект"
-                            aria-controls="works-track"
-                            data-works-next>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M9 5l7 7-7 7" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+                                <h3 class="work-card__title">Гриль-зона</h3>
+                                <p class="work-card__desc">
+                                    Нержавеющая сталь и порошковая покраска: плавные линии
+                                    и надёжная конструкция для уличной кухни.
+                                </p>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
             </div>
         </section>
 

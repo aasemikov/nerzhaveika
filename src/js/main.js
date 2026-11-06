@@ -4,7 +4,7 @@ import { initVideoBackground } from './modules/videoBackground.js';
 import { initSmoothScroll } from './modules/smoothScroll.js';
 import { initScrollProgress } from './modules/scrollProgress.js';
 import { initMobileMenu } from './modules/mobileMenu.js';
-import { initWorksSlider } from './modules/worksSlider.js';
+import { initReveal } from './modules/reveal.js';
 
 const init = () => {
     initScrollProgress();
@@ -12,7 +12,7 @@ const init = () => {
     initVideoBackground();
     initSmoothScroll();
     initMobileMenu();
-    initWorksSlider();
+    initReveal();
 };
 
 ready(init);
