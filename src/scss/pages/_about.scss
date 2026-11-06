@@ -1,0 +1,310 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Секция «О нас»: история ателье, факты, технологии и подход к работе.
+// Токены маппятся на SCSS-переменные дизайн-системы, поэтому блок
+// наследует общие цвета и переходы.
+.about {
+    --about-bg: #{$color-bg};
+    --about-surface: #{$color-surface};
+    --about-text: #{$color-text};
+    --about-text-muted: #{$color-text-muted};
+    --about-line: #{$color-line};
+    --about-steel: #{$color-steel};
+    --about-steel-light: #{$color-steel-light};
+
+    position: relative;
+    width: 100%;
+    background-color: var(--about-bg);
+    border-top: 1px solid var(--about-line);
+    scroll-margin-top: calc(#{$header-height} + 16px);
+
+    &__container {
+        @include container;
+        width: 100%;
+        padding-block: clamp(56px, 9vh, 120px);
+    }
+
+    // ── Шапка секции ─────────────────────────────────────────────
+    &__heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: clamp(32px, 5vh, 64px);
+        padding-bottom: clamp(16px, 2.5vh, 28px);
+        border-bottom: 1px solid var(--about-line);
+    }
+
+    &__index {
+        @include font-primary(500);
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--about-steel);
+        white-space: nowrap;
+    }
+
+    &__title {
+        @include font-heading;
+        margin: 0;
+        font-size: clamp(26px, 2vw + 2.4vh, 48px);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        color: var(--about-text);
+    }
+
+    &__note {
+        @include font-primary(400);
+        margin: 0;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--about-text-muted);
+        white-space: nowrap;
+    }
+
+    // ── Интро: история + фотополоса ─────────────────────────────
+    &__intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+        margin-bottom: clamp(48px, 7vh, 96px);
+    }
+
+    &__story-title {
+        @include font-primary(600);
+        margin: 0 0 18px;
+        font-size: clamp(18px, 1.4vw, 24px);
+        letter-spacing: 0.02em;
+        color: var(--about-steel-light);
+    }
+
+    &__story-text {
+        @include font-primary(400);
+        margin: 0 0 clamp(28px, 4vh, 44px);
+        max-width: 56ch;
+        font-size: clamp(15px, 1.1vw, 17px);
+        line-height: 1.75;
+        color: var(--about-text-muted);
+    }
+
+    &__stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(16px, 2vw, 28px);
+        margin: 0;
+    }
+
+    &__stat {
+        padding-top: 18px;
+        border-top: 1px solid var(--about-line);
+    }
+
+    &__stat-value {
+        @include font-heading;
+        margin: 0 0 8px;
+        font-size: clamp(24px, 2.2vw, 36px);
+        letter-spacing: -0.02em;
+        color: var(--about-text);
+        white-space: nowrap;
+    }
+
+    &__stat-label {
+        @include font-primary(400);
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--about-text-muted);
+    }
+
+    // Фотополоса: пустые плейсхолдеры под будущие снимки производства
+    &__gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(12px, 1.6vw, 20px);
+    }
+
+    &__photo {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        margin: 0;
+        aspect-ratio: 4 / 5;
+        padding: 14px;
+        background-color: var(--about-surface);
+        border: 1px dashed var(--about-line);
+
+        &--wide {
+            grid-column: 1 / -1;
+            aspect-ratio: 16 / 7;
+        }
+    }
+
+    &__photo-caption {
+        @include font-primary(500);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--about-steel);
+    }
+
+    // ── Блоки «Технологии» и «Подход» ────────────────────────────
+    &__subtitle {
+        @include font-primary(600);
+        margin: 0 0 clamp(20px, 3vh, 32px);
+        font-size: 13px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--about-steel);
+    }
+
+    &__tech {
+        margin-bottom: clamp(48px, 7vh, 96px);
+    }
+
+    &__tech-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: clamp(16px, 2vw, 28px);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__tech-item {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: clamp(18px, 2vw, 26px);
+        background-color: var(--about-surface);
+        border: 1px solid var(--about-line);
+        transition: border-color $transition;
+
+        &:hover {
+            border-color: var(--about-steel);
+        }
+    }
+
+    &__tech-icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        color: var(--about-steel-light);
+        border: 1px solid var(--about-line);
+
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+    }
+
+    &__tech-name {
+        @include font-primary(600);
+        margin: 0;
+        font-size: 15px;
+        color: var(--about-text);
+    }
+
+    &__tech-desc {
+        @include font-primary(400);
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--about-text-muted);
+    }
+
+    // ── Подход ───────────────────────────────────────────────────
+    &__approach {
+        margin-bottom: clamp(48px, 7vh, 96px);
+    }
+
+    &__approach-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(16px, 2vw, 28px);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__approach-item {
+        padding-top: 18px;
+        border-top: 1px solid var(--about-line);
+    }
+
+    &__approach-name {
+        @include font-primary(600);
+        margin: 0 0 10px;
+        font-size: 15px;
+        color: var(--about-steel-light);
+    }
+
+    &__approach-desc {
+        @include font-primary(400);
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--about-text-muted);
+    }
+
+    // ── CTA ──────────────────────────────────────────────────────
+    &__cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        padding-top: clamp(24px, 3.5vh, 40px);
+        border-top: 1px solid var(--about-line);
+    }
+
+    &__cta-text {
+        @include font-primary(400);
+        margin: 0;
+        max-width: 52ch;
+        font-size: clamp(15px, 1.1vw, 17px);
+        line-height: 1.6;
+        color: var(--about-text);
+    }
+
+    // ── Адаптив ──────────────────────────────────────────────────
+    @media (max-width: 1024px) {
+        &__tech-list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 860px) {
+        &__intro {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 640px) {
+        &__heading {
+            gap: 10px;
+        }
+
+        &__note {
+            white-space: normal;
+        }
+
+        &__stats,
+        &__approach-list {
+            grid-template-columns: 1fr;
+        }
+
+        &__tech-list {
+            grid-template-columns: 1fr;
+        }
+
+        &__cta {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+}

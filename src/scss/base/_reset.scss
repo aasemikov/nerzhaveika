@@ -1,3 +1,5 @@
+@use '../abstracts/variables' as *;
+
 *,
 *:before,
 *:after {
@@ -104,4 +106,9 @@ table {
 input {
     -webkit-appearance: none;
     border-radius: 0;
+}
+
+// Основная обёртка контента страницы.
+.page {
+    background-color: $color-bg;
 }

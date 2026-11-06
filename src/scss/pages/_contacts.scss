@@ -1,0 +1,390 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Секция «Контакты»: полноэкранный блок с контактами,
+// CTA-карточкой шоурума и картой проезда.
+// Токены маппятся на SCSS-переменные Hero и повторяют дизайн-систему.
+.contacts {
+    --contacts-bg: #{$color-bg};
+    --contacts-surface: #{$color-surface};
+    --contacts-text: #{$color-text};
+    --contacts-text-muted: #{$color-text-muted};
+    --contacts-line: #{$color-line};
+    --contacts-steel: #{$color-steel};
+    --contacts-steel-light: #{$color-steel-light};
+    --contacts-ghost-bg: rgba(244, 246, 248, 0.04);
+    --contacts-ghost-border: rgba(244, 246, 248, 0.32);
+    --contacts-transition: #{$transition};
+
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh; /* фолбэк для старых браузеров */
+    height: 100svh;
+    overflow: hidden;
+    background-color: var(--contacts-bg);
+    border-top: 1px solid var(--contacts-line);
+    scroll-margin-top: calc(#{$header-height} + 16px);
+
+    &__container {
+        @include container;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        padding-block: clamp(20px, 3.5vh, 48px);
+    }
+
+    &__heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+        margin-bottom: clamp(12px, 2.4vh, 26px);
+    }
+
+    &__index {
+        @include font-primary(500);
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--contacts-steel);
+        white-space: nowrap;
+    }
+
+    &__title {
+        @include font-heading;
+        font-size: clamp(26px, 2vw + 2.4vh, 48px);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        color: var(--contacts-text);
+    }
+
+    &__note {
+        @include font-primary(400);
+        margin: 0;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--contacts-text-muted);
+        white-space: nowrap;
+    }
+
+    // Сетка «информация + шоурум с картой» занимает свободную высоту секции
+    &__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(20px, 3vw, 40px);
+        align-content: center;
+        flex: 1;
+        min-height: 0;
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: clamp(20px, 3vh, 32px);
+        min-width: 0;
+    }
+
+    &__list {
+        display: grid;
+        gap: clamp(14px, 2vh, 22px);
+        margin: 0;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: clamp(12px, 1.4vw, 16px);
+        min-width: 0;
+    }
+
+    &__item-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: clamp(40px, 3.6vw, 48px);
+        height: clamp(40px, 3.6vw, 48px);
+        border-radius: $radius;
+        border: 1px solid var(--contacts-ghost-border);
+        background-color: var(--contacts-ghost-bg);
+        color: var(--contacts-steel);
+
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    &__item-body {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    &__item-label {
+        @include font-primary(500);
+        font-size: clamp(10px, 0.7vw + 0.2vh, 11px);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--contacts-text-muted);
+    }
+
+    &__item-value {
+        @include font-primary(400);
+        font-size: clamp(14px, 1vw + 0.8vh, 17px);
+        line-height: 1.4;
+        color: var(--contacts-text);
+    }
+
+    &__item-link {
+        color: var(--contacts-steel-light);
+        text-decoration: none;
+        transition: color var(--contacts-transition);
+
+        &:hover {
+            color: var(--contacts-text);
+        }
+    }
+
+    &__hint {
+        @include font-primary(400);
+        margin: 0;
+        max-width: 360px;
+        font-size: clamp(12px, 0.8vw + 0.5vh, 14px);
+        line-height: 1.65;
+        color: var(--contacts-text-muted);
+    }
+
+    // Карточка шоурума: CTA + карта проезда
+    &__showroom {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(14px, 2vh, 22px);
+        min-width: 0;
+        padding: clamp(18px, 2vw, 30px);
+        background-color: var(--contacts-surface);
+        border: 1px solid var(--contacts-line);
+        border-radius: 16px;
+    }
+
+    &__showroom-head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: clamp(10px, 1.4vh, 14px);
+    }
+
+    &__showroom-label {
+        @include font-primary(500);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--contacts-steel);
+    }
+
+    &__showroom-title {
+        @include font-heading;
+        font-size: clamp(20px, 1.6vw + 1.4vh, 30px);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        color: var(--contacts-text);
+    }
+
+    &__showroom-desc {
+        @include font-primary(400);
+        margin: 0;
+        max-width: 420px;
+        font-size: clamp(13px, 0.9vw + 0.6vh, 15px);
+        line-height: 1.6;
+        color: var(--contacts-text-muted);
+    }
+
+    &__showroom-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: clamp(2px, 0.4vh, 4px);
+    }
+
+    &__map {
+        position: relative;
+        flex: 1;
+        min-height: clamp(190px, 28vh, 300px);
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid var(--contacts-line);
+        background-color: var(--contacts-ghost-bg);
+    }
+
+    &__map-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        filter: saturate(0.55) contrast(1.12) brightness(0.94);
+    }
+
+    &__map-link {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        z-index: 2;
+        @include font-primary(500);
+        padding: 8px 14px;
+        border-radius: $radius;
+        border: 1px solid var(--contacts-ghost-border);
+        background-color: rgba(10, 12, 14, 0.72);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--contacts-steel-light);
+        transition: border-color var(--contacts-transition), color var(--contacts-transition);
+
+        &:hover {
+            border-color: var(--contacts-steel);
+            color: var(--contacts-text);
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-shrink: 0;
+        margin-top: clamp(12px, 2vh, 20px);
+        padding-top: clamp(12px, 2vh, 20px);
+        border-top: 1px solid var(--contacts-line);
+        @include font-primary(400);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--contacts-text-muted);
+    }
+}
+
+// Десктоп: информация 40%, шоурум 60%
+@media (min-width: 1024px) {
+    .contacts {
+        &__grid {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        }
+    }
+}
+
+// Телефон: компактная шапка и плотные отступы
+@media (max-width: 640px) {
+    .contacts {
+        &__container {
+            padding-block: clamp(16px, 3.5vh, 26px);
+        }
+
+        &__heading {
+            margin-bottom: 14px;
+        }
+
+        &__note {
+            display: none;
+        }
+
+        &__title {
+            font-size: clamp(22px, 6.5vw, 30px);
+        }
+
+        &__item-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        &__showroom {
+            padding: 18px;
+        }
+
+        &__bottom {
+            font-size: 10px;
+            gap: 12px;
+
+            span:last-child {
+                display: none;
+            }
+        }
+    }
+}
+
+// Короткие экраны (альбомные телефоны, низкие окна):
+// переводим сетку в две колонки и сжимаем контент
+@media (max-height: 640px) {
+    .contacts {
+        &__container {
+            padding-block: clamp(12px, 2vh, 18px);
+        }
+
+        &__heading {
+            margin-bottom: 8px;
+        }
+
+        &__title {
+            font-size: clamp(18px, 2vw + 2vh, 28px);
+        }
+
+        &__note {
+            font-size: 11px;
+        }
+
+        &__grid {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            gap: 16px;
+        }
+
+        &__bottom {
+            display: none;
+        }
+
+        &__info {
+            gap: 12px;
+        }
+
+        &__list {
+            gap: 10px;
+        }
+
+        &__item-icon {
+            width: 34px;
+            height: 34px;
+
+            svg {
+                width: 15px;
+                height: 15px;
+            }
+        }
+
+        &__hint {
+            display: none;
+        }
+
+        &__showroom {
+            gap: 10px;
+            padding: 14px;
+        }
+
+        &__showroom-desc {
+            font-size: 12px;
+        }
+
+        &__map {
+            min-height: 120px;
+        }
+    }
+}
