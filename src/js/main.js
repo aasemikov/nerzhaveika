@@ -5,6 +5,7 @@ import { initSmoothScroll } from './modules/smoothScroll.js';
 import { initScrollProgress } from './modules/scrollProgress.js';
 import { initMobileMenu } from './modules/mobileMenu.js';
 import { initReveal } from './modules/reveal.js';
+import { initParallax } from './modules/parallax.js';
 
 const init = () => {
     initScrollProgress();
@@ -13,6 +14,7 @@ const init = () => {
     initSmoothScroll();
     initMobileMenu();
     initReveal();
+    initParallax();
 };
 
 ready(init);
