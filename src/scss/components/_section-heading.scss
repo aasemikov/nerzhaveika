@@ -1,0 +1,38 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+
+    &__index {
+        @include font-primary(500);
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: $color-steel;
+        white-space: nowrap;
+    }
+
+    &__title {
+        @include font-heading;
+        margin: 0;
+        font-size: clamp(26px, 2vw + 2.4vh, 48px);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        color: $color-text;
+    }
+
+    &__note {
+        @include font-primary(400);
+        margin: 0;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: $color-text-muted;
+        white-space: nowrap;
+    }
+}

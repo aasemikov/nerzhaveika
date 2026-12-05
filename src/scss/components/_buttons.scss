@@ -38,9 +38,9 @@
     }
 
     &--ghost {
-        background-color: rgba(244, 246, 248, 0.04);
+        background-color: $color-ghost-bg;
         color: $color-text;
-        border-color: rgba(244, 246, 248, 0.32);
+        border-color: $color-ghost-border;
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
 

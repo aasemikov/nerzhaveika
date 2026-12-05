@@ -76,6 +76,16 @@ main {
     display: block;
 }
 
+html {
+    scroll-padding-top: calc(#{$header-height} + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 body {
     line-height: 1;
 }

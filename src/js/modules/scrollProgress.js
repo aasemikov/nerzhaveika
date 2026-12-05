@@ -1,40 +1,19 @@
-export function initScrollProgress() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-    }
+export const initScrollProgress = () => {
+    const progress = document.createElement('div');
+    progress.className = 'scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
 
-    const progress = document.createElement("div");
-    progress.className = "scroll-progress";
-    progress.innerHTML = `<div class="scroll-progress__bar"></div>`;
-    document.body.appendChild(progress);
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress__bar';
+    progress.append(bar);
+    document.body.append(progress);
 
-    const bar = progress.querySelector(".scroll-progress__bar");
+    return (scrollY, scrollRange) => {
+        const fraction = scrollRange > 0
+            ? Math.min(1, Math.max(0, scrollY / scrollRange))
+            : 0;
 
-    let lastScrollY = 0;
-    let ticking = false;
-
-    const update = () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-
-        bar.style.width = `${percent}%`;
-        progress.classList.toggle("scroll-progress--visible", scrollTop > 20);
-
-        ticking = false;
+        bar.style.setProperty('--scroll-progress', fraction);
+        progress.classList.toggle('scroll-progress--visible', scrollY > 20);
     };
-
-    const onScroll = () => {
-        if (window.scrollY !== lastScrollY) {
-            lastScrollY = window.scrollY;
-            if (!ticking) {
-                requestAnimationFrame(update);
-                ticking = true;
-            }
-        }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-    update();
-}
+};

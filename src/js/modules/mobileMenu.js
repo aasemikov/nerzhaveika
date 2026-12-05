@@ -1,25 +1,50 @@
-import { $, $$, on } from '../utils/dom.js';
-
-const SELECTOR_HEADER = '[data-header]';
-const SELECTOR_BURGER = '[data-menu-toggle]';
-const SELECTOR_LINKS = '[data-header] a';
+import { $ } from '../utils/dom.js';
 
 export const initMobileMenu = () => {
-    const header = $(SELECTOR_HEADER);
-    const burger = $(SELECTOR_BURGER);
+    const header = $('[data-header]');
+    const toggle = header && $('[data-menu-toggle]', header);
+    const menu = toggle && document.getElementById(toggle.getAttribute('aria-controls'));
+    if (!menu) return;
 
-    if (!header || !burger) return;
+    const mobile = window.matchMedia('(max-width: 960px)');
+    let isOpen = false;
 
-    const toggle = (open = !header.classList.contains('header--menu-open')) => {
+    const setOpen = (open) => {
+        isOpen = open;
         header.classList.toggle('header--menu-open', open);
-        burger.setAttribute('aria-expanded', String(open));
-        burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-        document.body.style.overflow = open ? 'hidden' : '';
+        document.body.classList.toggle('has-open-menu', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        menu.inert = !open;
     };
 
-    on(burger, 'click', () => toggle());
+    toggle.addEventListener('click', () => setOpen(!isOpen));
 
-    $$(SELECTOR_LINKS, header).forEach((link) => {
-        on(link, 'click', () => toggle(false));
+    header.addEventListener('click', (event) => {
+        if (!isOpen || !event.target.closest('a')) return;
+
+        if (menu.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+        setOpen(false);
     });
+
+    document.addEventListener('keydown', (event) => {
+        if (!isOpen || event.key !== 'Escape') return;
+
+        event.preventDefault();
+        toggle.focus({ preventScroll: true });
+        setOpen(false);
+    });
+
+    mobile.addEventListener('change', ({ matches }) => {
+        if (matches || !isOpen) return;
+
+        if (menu.contains(document.activeElement) || document.activeElement === toggle) {
+            $('.header__logo', header)?.focus({ preventScroll: true });
+        }
+
+        setOpen(false);
+    });
+
+    setOpen(false);
+    header.classList.add('header--menu-ready');
 };

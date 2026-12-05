@@ -2,25 +2,12 @@
 @use '../abstracts/mixins' as *;
 
 // Секция «Работы»: асимметричная bento-сетка проектов.
-// Токены маппятся на SCSS-переменные дизайн-системы
-// (цвета, переходы), поэтому блок наследует общий стиль сайта.
 .works {
-    --works-bg: #{$color-bg};
-    --works-surface: #{$color-surface};
-    --works-text: #{$color-text};
-    --works-text-muted: #{$color-text-muted};
-    --works-line: #{$color-line};
-    --works-steel: #{$color-steel};
-    --works-steel-light: #{$color-steel-light};
-    --works-ghost-bg: rgba(244, 246, 248, 0.04);
-    --works-ghost-border: rgba(244, 246, 248, 0.32);
     --works-scrim: rgba(10, 12, 14, 0.88);
-    --works-transition: #{$transition};
 
     position: relative;
-    background-color: var(--works-bg);
-    border-top: 1px solid var(--works-line);
-    scroll-margin-top: calc(#{$header-height} + 16px);
+    background-color: $color-bg;
+    border-top: 1px solid $color-line;
 
     &__container {
         @include container;
@@ -29,39 +16,11 @@
     }
 
     &__heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
         margin-bottom: clamp(24px, 4vh, 44px);
     }
 
-    &__index {
-        @include font-primary(500);
-        font-size: 12px;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: var(--works-steel);
-        white-space: nowrap;
-    }
-
     &__title {
-        @include font-heading;
         font-size: clamp(26px, 3.4vw, 48px);
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-        color: var(--works-text);
-    }
-
-    &__note {
-        @include font-primary(400);
-        margin: 0;
-        font-size: 13px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--works-text-muted);
-        white-space: nowrap;
     }
 
     // Bento-сетка: крупная карточка слева на всю высоту,
@@ -94,23 +53,23 @@
     height: 100%;
     min-height: 0;
     overflow: hidden;
-    border: 1px solid var(--works-line);
+    border: 1px solid $color-line;
     border-radius: 16px;
-    background-color: var(--works-surface);
+    background-color: $color-surface;
     cursor: default;
     transition:
-        transform var(--works-transition),
-        border-color var(--works-transition),
-        box-shadow var(--works-transition);
+        transform $transition,
+        border-color $transition,
+        box-shadow $transition;
 
     &:hover {
         transform: translateY(-4px);
-        border-color: var(--works-steel);
+        border-color: $color-steel;
         box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
     }
 
     &:focus-visible {
-        outline: 1px solid var(--works-steel);
+        outline: 1px solid $color-steel;
         outline-offset: 4px;
     }
 
@@ -119,7 +78,7 @@
         inset: 0;
         margin: 0;
         overflow: hidden;
-        background-color: var(--works-bg);
+        background-color: $color-bg;
     }
 
     &__image {
@@ -141,7 +100,7 @@
         z-index: 2;
         font-size: 11px;
         letter-spacing: 0.28em;
-        color: var(--works-steel-light);
+        color: $color-steel-light;
         mix-blend-mode: screen;
     }
 
@@ -176,14 +135,14 @@
         @include font-primary(500);
         padding: clamp(5px, 0.5vw, 8px) clamp(10px, 1vw, 14px);
         border-radius: $radius;
-        border: 1px solid var(--works-ghost-border);
+        border: 1px solid $color-ghost-border;
         background-color: rgba(10, 12, 14, 0.35);
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
         font-size: clamp(9px, 0.7vw, 11px);
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: var(--works-steel-light);
+        color: $color-steel-light;
     }
 
     &__title {
@@ -193,7 +152,7 @@
         line-height: 1.15;
         text-transform: uppercase;
         letter-spacing: -0.01em;
-        color: var(--works-text);
+        color: $color-text;
     }
 
     &__desc {
@@ -202,7 +161,7 @@
         max-width: 46ch;
         font-size: clamp(12px, 0.9vw, 15px);
         line-height: 1.6;
-        color: var(--works-text-muted);
+        color: $color-text-muted;
     }
 
     &:hover &__image {

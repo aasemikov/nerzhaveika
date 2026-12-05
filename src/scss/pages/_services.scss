@@ -3,22 +3,11 @@
 
 // Секция «Услуги»: перечень направлений производства ателье
 // с тегами материалов/технологий и итоговым CTA.
-// Токены маппятся на SCSS-переменные дизайн-системы,
-// поэтому блок наследует общие цвета и переходы.
 .services {
-    --services-bg: #{$color-bg};
-    --services-surface: #{$color-surface};
-    --services-text: #{$color-text};
-    --services-text-muted: #{$color-text-muted};
-    --services-line: #{$color-line};
-    --services-steel: #{$color-steel};
-    --services-steel-light: #{$color-steel-light};
-
     position: relative;
     width: 100%;
-    background-color: var(--services-bg);
-    border-top: 1px solid var(--services-line);
-    scroll-margin-top: calc(#{$header-height} + 16px);
+    background-color: $color-bg;
+    border-top: 1px solid $color-line;
 
     &__container {
         @include container;
@@ -28,42 +17,9 @@
 
     // ── Шапка секции ─────────────────────────────────────────────
     &__heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
         margin-bottom: clamp(32px, 5vh, 64px);
         padding-bottom: clamp(16px, 2.5vh, 28px);
-        border-bottom: 1px solid var(--services-line);
-    }
-
-    &__index {
-        @include font-primary(500);
-        font-size: 12px;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: var(--services-steel);
-        white-space: nowrap;
-    }
-
-    &__title {
-        @include font-heading;
-        margin: 0;
-        font-size: clamp(26px, 2vw + 2.4vh, 48px);
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-        color: var(--services-text);
-    }
-
-    &__note {
-        @include font-primary(400);
-        margin: 0;
-        font-size: 13px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--services-text-muted);
-        white-space: nowrap;
+        border-bottom: 1px solid $color-line;
     }
 
     // ── Сетка карточек услуг ─────────────────────────────────────
@@ -81,12 +37,12 @@
         flex-direction: column;
         gap: 14px;
         padding: clamp(20px, 2.4vw, 30px);
-        background-color: var(--services-surface);
-        border: 1px solid var(--services-line);
+        background-color: $color-surface;
+        border: 1px solid $color-line;
         transition: border-color $transition, transform $transition;
 
         &:hover {
-            border-color: var(--services-steel);
+            border-color: $color-steel;
             transform: translateY(-4px);
         }
     }
@@ -95,7 +51,7 @@
         @include font-heading;
         font-size: 13px;
         letter-spacing: 0.14em;
-        color: var(--services-steel);
+        color: $color-steel;
     }
 
     &__name {
@@ -103,7 +59,7 @@
         margin: 0;
         font-size: clamp(16px, 1.2vw, 19px);
         letter-spacing: 0.02em;
-        color: var(--services-steel-light);
+        color: $color-steel-light;
     }
 
     &__desc {
@@ -111,7 +67,7 @@
         margin: 0;
         font-size: 13px;
         line-height: 1.65;
-        color: var(--services-text-muted);
+        color: $color-text-muted;
     }
 
     &__tags {
@@ -120,7 +76,7 @@
         gap: 8px;
         margin: auto 0 0;
         padding: clamp(10px, 1.4vw, 16px) 0 0;
-        border-top: 1px solid var(--services-line);
+        border-top: 1px solid $color-line;
         list-style: none;
     }
 
@@ -130,8 +86,8 @@
         font-size: 11px;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--services-steel);
-        border: 1px solid var(--services-line);
+        color: $color-steel;
+        border: 1px solid $color-line;
     }
 
     // ── CTA ──────────────────────────────────────────────────────
@@ -142,7 +98,7 @@
         gap: 24px;
         flex-wrap: wrap;
         padding-top: clamp(24px, 3.5vh, 40px);
-        border-top: 1px solid var(--services-line);
+        border-top: 1px solid $color-line;
     }
 
     &__cta-text {
@@ -151,7 +107,7 @@
         max-width: 52ch;
         font-size: clamp(15px, 1.1vw, 17px);
         line-height: 1.6;
-        color: var(--services-text);
+        color: $color-text;
     }
 
     // ── Адаптив ──────────────────────────────────────────────────
