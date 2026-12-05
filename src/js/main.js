@@ -4,6 +4,7 @@ import { initReveal } from './modules/reveal.js';
 import { initScrollEffects } from './modules/scrollEffects.js';
 import { initVideoBackground } from './modules/videoBackground.js';
 import { initWorksCarousel } from './modules/worksCarousel.js';
+import { initServicesCatalog } from './modules/servicesCatalog.js';
 
 const init = () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,6 +14,7 @@ const init = () => {
     initScrollEffects(reducedMotion);
     initVideoBackground(reducedMotion);
     initWorksCarousel(reducedMotion);
+    initServicesCatalog();
 };
 
 ready(init);

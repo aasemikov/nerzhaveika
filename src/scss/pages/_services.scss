@@ -1,133 +1,289 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-// Секция «Услуги»: перечень направлений производства ателье
-// с тегами материалов/технологий и итоговым CTA.
 .services {
-    position: relative;
-    width: 100%;
+    --services-row-inset: clamp(14px, 2.2vw, 32px);
+
     background-color: $color-bg;
     border-top: 1px solid $color-line;
 
     &__container {
         @include container;
-        width: 100%;
         padding-block: clamp(56px, 9vh, 120px);
     }
 
-    // ── Шапка секции ─────────────────────────────────────────────
     &__heading {
-        margin-bottom: clamp(32px, 5vh, 64px);
-        padding-bottom: clamp(16px, 2.5vh, 28px);
-        border-bottom: 1px solid $color-line;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: clamp(12px, 2.5vw, 36px);
+        margin-bottom: clamp(22px, 3vw, 40px);
     }
 
-    // ── Сетка карточек услуг ─────────────────────────────────────
-    &__list {
+    &__title {
+        font-size: clamp(34px, 5vw, 72px);
+    }
+
+    &__composition {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: clamp(16px, 2vw, 28px);
-        margin: 0 0 clamp(40px, 6vh, 80px);
-        padding: 0;
-        list-style: none;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(24px, 3vw, 44px);
+    }
+
+    &__list {
+        border-top: 1px solid $color-ghost-border;
     }
 
     &__item {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        padding: clamp(20px, 2.4vw, 30px);
-        background-color: $color-surface;
-        border: 1px solid $color-line;
-        transition: border-color $transition, transform $transition;
+        border-bottom: 1px solid $color-line;
+        border-inline-start: 2px solid transparent;
 
-        &:hover {
-            border-color: $color-steel;
-            transform: translateY(-4px);
+        &:is([open], [data-active]) {
+            border-inline-start-color: $color-steel-light;
+            background: linear-gradient(110deg, $color-ghost-bg, transparent 72%), $color-surface;
         }
     }
 
-    &__num {
-        @include font-heading;
-        font-size: 13px;
-        letter-spacing: 0.14em;
-        color: $color-steel;
-    }
-
-    &__name {
+    &__summary {
         @include font-primary(600);
-        margin: 0;
-        font-size: clamp(16px, 1.2vw, 19px);
-        letter-spacing: 0.02em;
-        color: $color-steel-light;
-    }
-
-    &__desc {
-        @include font-primary(400);
-        margin: 0;
-        font-size: 13px;
-        line-height: 1.65;
-        color: $color-text-muted;
-    }
-
-    &__tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: auto 0 0;
-        padding: clamp(10px, 1.4vw, 16px) 0 0;
-        border-top: 1px solid $color-line;
-        list-style: none;
-    }
-
-    &__tag {
-        @include font-primary(500);
-        padding: 6px 12px;
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: $color-steel;
-        border: 1px solid $color-line;
-    }
-
-    // ── CTA ──────────────────────────────────────────────────────
-    &__cta {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
+        gap: 12px;
+        width: 100%;
+        min-height: clamp(58px, 5.2vw, 76px);
+        padding: 12px var(--services-row-inset);
+        list-style: none;
+        border: 0;
+        background: none;
+        font-size: clamp(18px, 2vw, 30px);
+        line-height: 1.24;
+        letter-spacing: -0.035em;
+        text-align: start;
+        color: $color-steel-light;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            background-color: $color-ghost-bg;
+        }
+    }
+
+    &__summary:focus-visible,
+    &__cta .btn:focus-visible {
+        outline: 2px solid $color-steel-light;
+    }
+
+    &__summary:focus-visible {
+        outline-offset: -4px;
+    }
+
+    &__control {
+        position: relative;
+        flex: 0 0 auto;
+        width: clamp(30px, 3vw, 38px);
+        aspect-ratio: 1;
+        border: 1px solid $color-ghost-border;
+        color: $color-steel-light;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            background-color: currentColor;
+        }
+
+        &::before {
+            width: 12px;
+            height: 1px;
+        }
+
+        &::after {
+            width: 1px;
+            height: 12px;
+        }
+    }
+
+    &__item:is([open], [data-active]) &__control {
+        border-color: $color-steel-light;
+        background-color: $color-steel-light;
+        color: $color-bg;
+
+        &::after {
+            content: none;
+        }
+    }
+
+    &__panel {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+        overflow: hidden;
+        opacity: 1;
+
+        &[inert] {
+            grid-template-rows: minmax(0, 0fr);
+            opacity: 0;
+        }
+    }
+
+    &__description {
+        padding: 0 var(--services-row-inset) clamp(18px, 2vw, 28px);
+    }
+
+    &__desc {
+        margin: 0;
+        max-width: 54ch;
+        font-size: clamp(14px, 1.15vw, 17px);
+        line-height: 1.7;
+        color: $color-text;
+    }
+
+    &__technologies {
+        display: flex;
         flex-wrap: wrap;
-        padding-top: clamp(24px, 3.5vh, 40px);
+        gap: 6px 16px;
+        margin-top: 16px;
+        padding-top: 12px;
         border-top: 1px solid $color-line;
+        font-size: 13px;
+        line-height: 1.5;
+        color: $color-steel-light;
+
+        li::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            margin-inline-end: 8px;
+            vertical-align: middle;
+            background-color: $color-steel;
+        }
+    }
+
+    &__visual {
+        --services-grid-step: clamp(13px, 1.7vw, 24px);
+        --services-frame-inset: calc(var(--services-grid-step) * 1.5);
+        --services-corner-inset: calc(var(--services-frame-inset) - 5px);
+
+        position: relative;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+        aspect-ratio: 1 / 1.12;
+        padding: var(--services-frame-inset);
+        border: 1px solid $color-ghost-border;
+        background:
+            linear-gradient($color-line 1px, transparent 1px) center / var(--services-grid-step) var(--services-grid-step),
+            linear-gradient(90deg, $color-line 1px, transparent 1px) center / var(--services-grid-step) var(--services-grid-step),
+            $color-surface;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            z-index: 1;
+            width: var(--services-grid-step);
+            aspect-ratio: 1;
+            border: 0 solid $color-steel-light;
+            pointer-events: none;
+        }
+
+        &::before {
+            top: var(--services-corner-inset);
+            left: var(--services-corner-inset);
+            border-width: 1px 0 0 1px;
+        }
+
+        &::after {
+            right: var(--services-corner-inset);
+            bottom: var(--services-corner-inset);
+            border-width: 0 1px 1px 0;
+        }
+    }
+
+    &__media {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid $color-ghost-border;
+    }
+
+    &__image {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 42%;
+        opacity: 0;
+        visibility: hidden;
+
+        &[data-active] {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &__panel {
+            transition:
+                grid-template-rows $transition,
+                opacity $transition;
+        }
+
+        &__image {
+            transition:
+                opacity $transition,
+                visibility $transition;
+        }
+    }
+
+    &__cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px 24px;
+        margin-top: clamp(24px, 3vw, 44px);
+        padding-top: clamp(20px, 2.5vw, 32px);
+        border-top: 1px solid $color-line;
+
+        .btn:focus-visible {
+            outline-offset: 4px;
+        }
     }
 
     &__cta-text {
-        @include font-primary(400);
         margin: 0;
-        max-width: 52ch;
-        font-size: clamp(15px, 1.1vw, 17px);
+        max-width: 54ch;
+        font-size: clamp(14px, 1.1vw, 16px);
         line-height: 1.6;
         color: $color-text;
     }
 
-    // ── Адаптив ──────────────────────────────────────────────────
-    @media (max-width: 1024px) {
-        &__list {
-            grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 840px) {
+        &__composition {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__visual {
+            display: none;
         }
     }
 
     @media (max-width: 640px) {
         &__heading {
-            gap: 10px;
+            grid-template-columns: auto minmax(0, 1fr);
+            row-gap: 6px;
         }
 
         &__note {
+            grid-column: 2;
             white-space: normal;
-        }
-
-        &__list {
-            grid-template-columns: 1fr;
         }
 
         &__cta {
