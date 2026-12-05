@@ -5,6 +5,7 @@ import { initScrollEffects } from './modules/scrollEffects.js';
 import { initVideoBackground } from './modules/videoBackground.js';
 import { initWorksCarousel } from './modules/worksCarousel.js';
 import { initServicesCatalog } from './modules/servicesCatalog.js';
+import { initWeldingCursor } from './modules/weldingCursor.js';
 
 const init = () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,6 +16,7 @@ const init = () => {
     initVideoBackground(reducedMotion);
     initWorksCarousel(reducedMotion);
     initServicesCatalog();
+    initWeldingCursor(reducedMotion);
 };
 
 ready(init);
