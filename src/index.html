@@ -84,17 +84,28 @@
             </div>
         </section>
 
-        <section class="works" id="works" aria-labelledby="works-title" data-reveal>
+        <section class="works" id="works" aria-labelledby="works-title" data-works-carousel data-reveal>
             <div class="works__container">
                 <div class="works__heading section-heading">
                     <span class="works__index section-heading__index">01</span>
                     <h2 class="works__title section-heading__title" id="works-title">Работы</h2>
                     <p class="works__note section-heading__note">Мебель и конструкции из нержавеющей стали</p>
+                    <div class="works__controls" data-works-controls hidden>
+                        <button class="works__arrow btn btn--ghost" type="button" data-works-prev
+                            aria-label="Предыдущая работа" aria-controls="works-gallery">
+                            <span aria-hidden="true">←</span>
+                        </button>
+                        <button class="works__arrow btn btn--ghost" type="button" data-works-next
+                            aria-label="Следующая работа" aria-controls="works-gallery">
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
                 </div>
 
-                <ul class="works__grid" aria-label="Галерея работ">
-                    <li class="works__cell works__cell--feature">
-                        <article class="work-card" tabindex="0">
+                <ul class="works__gallery" id="works-gallery" role="list" aria-label="Галерея работ"
+                    data-works-gallery tabindex="0">
+                    <li class="works__cell">
+                        <article class="work-card">
                             <figure class="work-card__media">
                                 <img
                                     class="work-card__image"
@@ -106,25 +117,23 @@
                                     decoding="async" />
                             </figure>
 
-                            <span class="work-card__num" aria-hidden="true">01</span>
-
-                            <div class="work-card__overlay">
-                                <ul class="work-card__tags" aria-label="Материалы и технологии">
-                                    <li class="work-card__tag">Сталь AISI 304</li>
-                                    <li class="work-card__tag">Аргонная сварка</li>
-                                </ul>
-
+                            <div class="work-card__body">
                                 <h3 class="work-card__title">Моечные ванны</h3>
                                 <p class="work-card__desc">
                                     Изготовлено из высококачественной нержавеющей стали:
                                     цельносварной корпус, гигиеничность и стойкость к коррозии.
                                 </p>
+
+                                <ul class="work-card__tags" role="list" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Сталь AISI 304</li>
+                                    <li class="work-card__tag">Аргонная сварка</li>
+                                </ul>
                             </div>
                         </article>
                     </li>
 
                     <li class="works__cell">
-                        <article class="work-card" tabindex="0">
+                        <article class="work-card">
                             <figure class="work-card__media">
                                 <img
                                     class="work-card__image"
@@ -136,25 +145,23 @@
                                     decoding="async" />
                             </figure>
 
-                            <span class="work-card__num" aria-hidden="true">02</span>
-
-                            <div class="work-card__overlay">
-                                <ul class="work-card__tags" aria-label="Материалы и технологии">
-                                    <li class="work-card__tag">Сталь AISI 430</li>
-                                    <li class="work-card__tag">Лазерная резка · ЧПУ</li>
-                                </ul>
-
+                            <div class="work-card__body">
                                 <h3 class="work-card__title">Нейтральное оборудование</h3>
                                 <p class="work-card__desc">
                                     Нержавеющая сталь высокого качества: столы, полки и каркасы,
                                     спроектированные под задачи вашей кухни.
                                 </p>
+
+                                <ul class="work-card__tags" role="list" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Сталь AISI 430</li>
+                                    <li class="work-card__tag">Лазерная резка · ЧПУ</li>
+                                </ul>
                             </div>
                         </article>
                     </li>
 
                     <li class="works__cell">
-                        <article class="work-card" tabindex="0">
+                        <article class="work-card">
                             <figure class="work-card__media">
                                 <img
                                     class="work-card__image"
@@ -166,19 +173,17 @@
                                     decoding="async" />
                             </figure>
 
-                            <span class="work-card__num" aria-hidden="true">03</span>
-
-                            <div class="work-card__overlay">
-                                <ul class="work-card__tags" aria-label="Материалы и технологии">
-                                    <li class="work-card__tag">Порошковая покраска</li>
-                                    <li class="work-card__tag">Индивидуальный проект</li>
-                                </ul>
-
+                            <div class="work-card__body">
                                 <h3 class="work-card__title">Гриль-зона</h3>
                                 <p class="work-card__desc">
                                     Нержавеющая сталь и порошковая покраска: плавные линии
                                     и надёжная конструкция для уличной кухни.
                                 </p>
+
+                                <ul class="work-card__tags" role="list" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Порошковая покраска</li>
+                                    <li class="work-card__tag">Индивидуальный проект</li>
+                                </ul>
                             </div>
                         </article>
                     </li>
