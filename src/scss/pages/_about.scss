@@ -2,22 +2,11 @@
 @use '../abstracts/mixins' as *;
 
 // Секция «О нас»: история ателье, факты, технологии и подход к работе.
-// Токены маппятся на SCSS-переменные дизайн-системы, поэтому блок
-// наследует общие цвета и переходы.
 .about {
-    --about-bg: #{$color-bg};
-    --about-surface: #{$color-surface};
-    --about-text: #{$color-text};
-    --about-text-muted: #{$color-text-muted};
-    --about-line: #{$color-line};
-    --about-steel: #{$color-steel};
-    --about-steel-light: #{$color-steel-light};
-
     position: relative;
     width: 100%;
-    background-color: var(--about-bg);
-    border-top: 1px solid var(--about-line);
-    scroll-margin-top: calc(#{$header-height} + 16px);
+    background-color: $color-bg;
+    border-top: 1px solid $color-line;
 
     &__container {
         @include container;
@@ -27,42 +16,9 @@
 
     // ── Шапка секции ─────────────────────────────────────────────
     &__heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
         margin-bottom: clamp(32px, 5vh, 64px);
         padding-bottom: clamp(16px, 2.5vh, 28px);
-        border-bottom: 1px solid var(--about-line);
-    }
-
-    &__index {
-        @include font-primary(500);
-        font-size: 12px;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: var(--about-steel);
-        white-space: nowrap;
-    }
-
-    &__title {
-        @include font-heading;
-        margin: 0;
-        font-size: clamp(26px, 2vw + 2.4vh, 48px);
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-        color: var(--about-text);
-    }
-
-    &__note {
-        @include font-primary(400);
-        margin: 0;
-        font-size: 13px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--about-text-muted);
-        white-space: nowrap;
+        border-bottom: 1px solid $color-line;
     }
 
     // ── Интро: история + фотополоса ─────────────────────────────
@@ -79,7 +35,7 @@
         margin: 0 0 18px;
         font-size: clamp(18px, 1.4vw, 24px);
         letter-spacing: 0.02em;
-        color: var(--about-steel-light);
+        color: $color-steel-light;
     }
 
     &__story-text {
@@ -88,7 +44,7 @@
         max-width: 56ch;
         font-size: clamp(15px, 1.1vw, 17px);
         line-height: 1.75;
-        color: var(--about-text-muted);
+        color: $color-text-muted;
     }
 
     &__stats {
@@ -100,7 +56,7 @@
 
     &__stat {
         padding-top: 18px;
-        border-top: 1px solid var(--about-line);
+        border-top: 1px solid $color-line;
     }
 
     &__stat-value {
@@ -108,7 +64,7 @@
         margin: 0 0 8px;
         font-size: clamp(24px, 2.2vw, 36px);
         letter-spacing: -0.02em;
-        color: var(--about-text);
+        color: $color-text;
         white-space: nowrap;
     }
 
@@ -117,7 +73,7 @@
         margin: 0;
         font-size: 13px;
         line-height: 1.5;
-        color: var(--about-text-muted);
+        color: $color-text-muted;
     }
 
     // Фотополоса: пустые плейсхолдеры под будущие снимки производства
@@ -134,8 +90,8 @@
         margin: 0;
         aspect-ratio: 4 / 5;
         padding: 14px;
-        background-color: var(--about-surface);
-        border: 1px dashed var(--about-line);
+        background-color: $color-surface;
+        border: 1px dashed $color-line;
 
         &--wide {
             grid-column: 1 / -1;
@@ -148,7 +104,7 @@
         font-size: 11px;
         letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: var(--about-steel);
+        color: $color-steel;
     }
 
     // ── Блоки «Технологии» и «Подход» ────────────────────────────
@@ -158,7 +114,7 @@
         font-size: 13px;
         letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: var(--about-steel);
+        color: $color-steel;
     }
 
     &__tech {
@@ -179,12 +135,12 @@
         flex-direction: column;
         gap: 14px;
         padding: clamp(18px, 2vw, 26px);
-        background-color: var(--about-surface);
-        border: 1px solid var(--about-line);
+        background-color: $color-surface;
+        border: 1px solid $color-line;
         transition: border-color $transition;
 
         &:hover {
-            border-color: var(--about-steel);
+            border-color: $color-steel;
         }
     }
 
@@ -193,8 +149,8 @@
         place-items: center;
         width: 44px;
         height: 44px;
-        color: var(--about-steel-light);
-        border: 1px solid var(--about-line);
+        color: $color-steel-light;
+        border: 1px solid $color-line;
 
         svg {
             width: 22px;
@@ -206,7 +162,7 @@
         @include font-primary(600);
         margin: 0;
         font-size: 15px;
-        color: var(--about-text);
+        color: $color-text;
     }
 
     &__tech-desc {
@@ -214,7 +170,7 @@
         margin: 0;
         font-size: 13px;
         line-height: 1.6;
-        color: var(--about-text-muted);
+        color: $color-text-muted;
     }
 
     // ── Подход ───────────────────────────────────────────────────
@@ -233,14 +189,14 @@
 
     &__approach-item {
         padding-top: 18px;
-        border-top: 1px solid var(--about-line);
+        border-top: 1px solid $color-line;
     }
 
     &__approach-name {
         @include font-primary(600);
         margin: 0 0 10px;
         font-size: 15px;
-        color: var(--about-steel-light);
+        color: $color-steel-light;
     }
 
     &__approach-desc {
@@ -248,7 +204,7 @@
         margin: 0;
         font-size: 13px;
         line-height: 1.6;
-        color: var(--about-text-muted);
+        color: $color-text-muted;
     }
 
     // ── CTA ──────────────────────────────────────────────────────
@@ -259,7 +215,7 @@
         gap: 24px;
         flex-wrap: wrap;
         padding-top: clamp(24px, 3.5vh, 40px);
-        border-top: 1px solid var(--about-line);
+        border-top: 1px solid $color-line;
     }
 
     &__cta-text {
@@ -268,7 +224,7 @@
         max-width: 52ch;
         font-size: clamp(15px, 1.1vw, 17px);
         line-height: 1.6;
-        color: var(--about-text);
+        color: $color-text;
     }
 
     // ── Адаптив ──────────────────────────────────────────────────

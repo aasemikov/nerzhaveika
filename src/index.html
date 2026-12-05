@@ -8,12 +8,7 @@
     <meta name="description" content="Ателье Нержавейки · BestMetal — премиальная мебель из нержавеющей стали под ключ." />
     <title>Ателье Нержавейки · BestMetal</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
-        rel="stylesheet" />
-
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="css/main.css" />
 </head>
 
@@ -30,152 +25,165 @@
                 <a href="#contacts">Контакты</a>
             </nav>
 
-            <a class="header__phone" href="tel:+78125550000">+7 812 555-00-00</a>
+            <a class="header__phone" href="tel:+79312023578">+7 931 202-35-78</a>
 
-            <button class="header__burger" type="button" data-menu-toggle aria-label="Открыть меню" aria-expanded="false">
+            <button class="header__burger" type="button" data-menu-toggle
+                aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
         </div>
 
-        <nav class="header__menu" aria-label="Мобильное меню">
+        <nav class="header__menu" id="mobile-menu" aria-label="Мобильное меню" inert>
             <a href="#works">Работы</a>
             <a href="#services">Услуги</a>
             <a href="#about">О нас</a>
             <a href="#contacts">Контакты</a>
-            <a class="header__menu-phone" href="tel:+78125550000">+7 812 555-00-00</a>
+            <a class="header__menu-phone" href="tel:+79312023578">+7 931 202-35-78</a>
         </nav>
     </header>
 
-    <section class="hero" id="hero">
-        <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto" aria-hidden="true">
-            <source src="./assets/video/hero-work.mp4" type="video/mp4" />
-        </video>
-        <div class="hero__overlay" aria-hidden="true"></div>
-
-        <div class="hero__content">
-            <div class="hero__inner">
-                <p class="hero__eyebrow">Ателье мебели из нержавеющей стали</p>
-
-                <h1 class="hero__title">Нержавейка</h1>
-
-                <p class="hero__subtitle">
-                    Проектируем и производим мебель из нержавеющей стали под ключ —
-                    от первого эскиза до монтажа на объекте.
-                </p>
-
-                <div class="hero__actions">
-                    <a class="btn btn--primary" href="#works">Смотреть работы</a>
-                    <a class="btn btn--ghost" href="#contacts">Рассчитать стоимость</a>
-                </div>
-            </div>
-
-            <div class="hero__bottom">
-                <a class="hero__scroll" href="#works">
-                    <span class="hero__scroll-line" aria-hidden="true"></span>
-                    Листайте вниз
-                </a>
-                <div class="hero__meta">
-                    <span>Санкт-Петербург</span>
-                    <span class="hero__meta-dot" aria-hidden="true"></span>
-                    <span>Работаем по всей России</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <main class="page">
 
-        <section class="works" id="works" aria-labelledby="works-title" data-reveal>
-            <div class="works__container">
-                <div class="works__heading">
-                    <span class="works__index">01</span>
-                    <h2 class="works__title" id="works-title">Работы</h2>
-                    <p class="works__note">Мебель и конструкции из нержавеющей стали</p>
+        <section class="hero" id="hero">
+            <div class="hero__media" aria-hidden="true">
+                <video class="hero__video" data-hero-video data-src="./assets/video/hero-work.mp4"
+                    muted loop playsinline preload="none"></video>
+            </div>
+            <div class="hero__overlay" aria-hidden="true"></div>
+
+            <div class="hero__content">
+                <div class="hero__inner">
+                    <p class="hero__eyebrow">Ателье мебели из нержавеющей стали</p>
+
+                    <h1 class="hero__title">Нержавейка</h1>
+
+                    <p class="hero__subtitle">
+                        Проектируем и производим мебель из нержавеющей стали под ключ —
+                        от первого эскиза до монтажа на объекте.
+                    </p>
+
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="#works">Смотреть работы</a>
+                        <a class="btn btn--ghost" href="#contacts">Рассчитать стоимость</a>
+                    </div>
                 </div>
 
-                <ul class="works__grid" aria-label="Галерея работ">
-                    <li class="works__cell works__cell--feature">
-                        <article class="work-card" tabindex="0">
+                <div class="hero__bottom">
+                    <a class="hero__scroll" href="#works">
+                        <span class="hero__scroll-line" aria-hidden="true"></span>
+                        Листайте вниз
+                    </a>
+                    <div class="hero__meta">
+                        <span>Санкт-Петербург</span>
+                        <span class="hero__meta-dot" aria-hidden="true"></span>
+                        <span>Работаем по всей России</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="works" id="works" aria-labelledby="works-title" data-works-carousel data-reveal>
+            <div class="works__container">
+                <div class="works__heading section-heading">
+                    <span class="works__index section-heading__index">01</span>
+                    <h2 class="works__title section-heading__title" id="works-title">Работы</h2>
+                    <p class="works__note section-heading__note">Мебель и конструкции из нержавеющей стали</p>
+                    <div class="works__controls" data-works-controls hidden>
+                        <button class="works__arrow btn btn--ghost" type="button" data-works-prev
+                            aria-label="Предыдущая работа" aria-controls="works-gallery">
+                            <span aria-hidden="true">←</span>
+                        </button>
+                        <button class="works__arrow btn btn--ghost" type="button" data-works-next
+                            aria-label="Следующая работа" aria-controls="works-gallery">
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <ul class="works__gallery" id="works-gallery" role="list" aria-label="Галерея работ"
+                    data-works-gallery tabindex="0">
+                    <li class="works__cell">
+                        <article class="work-card">
                             <figure class="work-card__media">
                                 <img
                                     class="work-card__image"
-                                    src="./assets/images/product-1.png"
+                                    src="./assets/images/product-1.webp"
+                                    width="896"
+                                    height="1195"
                                     alt="Моечные ванны из нержавеющей стали с цельносварным корпусом"
                                     loading="lazy"
                                     decoding="async" />
                             </figure>
 
-                            <span class="work-card__num" aria-hidden="true">01</span>
-
-                            <div class="work-card__overlay">
-                                <ul class="work-card__tags" aria-label="Материалы и технологии">
-                                    <li class="work-card__tag">Сталь AISI 304</li>
-                                    <li class="work-card__tag">Аргонная сварка</li>
-                                </ul>
-
+                            <div class="work-card__body">
                                 <h3 class="work-card__title">Моечные ванны</h3>
                                 <p class="work-card__desc">
                                     Изготовлено из высококачественной нержавеющей стали:
                                     цельносварной корпус, гигиеничность и стойкость к коррозии.
                                 </p>
+
+                                <ul class="work-card__tags" role="list" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Сталь AISI 304</li>
+                                    <li class="work-card__tag">Аргонная сварка</li>
+                                </ul>
                             </div>
                         </article>
                     </li>
 
                     <li class="works__cell">
-                        <article class="work-card" tabindex="0">
+                        <article class="work-card">
                             <figure class="work-card__media">
                                 <img
                                     class="work-card__image"
-                                    src="./assets/images/product-2.png"
+                                    src="./assets/images/product-2.webp"
+                                    width="896"
+                                    height="1195"
                                     alt="Нейтральное оборудование для кухни из нержавеющей стали"
                                     loading="lazy"
                                     decoding="async" />
                             </figure>
 
-                            <span class="work-card__num" aria-hidden="true">02</span>
-
-                            <div class="work-card__overlay">
-                                <ul class="work-card__tags" aria-label="Материалы и технологии">
-                                    <li class="work-card__tag">Сталь AISI 430</li>
-                                    <li class="work-card__tag">Лазерная резка · ЧПУ</li>
-                                </ul>
-
+                            <div class="work-card__body">
                                 <h3 class="work-card__title">Нейтральное оборудование</h3>
                                 <p class="work-card__desc">
                                     Нержавеющая сталь высокого качества: столы, полки и каркасы,
                                     спроектированные под задачи вашей кухни.
                                 </p>
+
+                                <ul class="work-card__tags" role="list" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Сталь AISI 430</li>
+                                    <li class="work-card__tag">Лазерная резка · ЧПУ</li>
+                                </ul>
                             </div>
                         </article>
                     </li>
 
                     <li class="works__cell">
-                        <article class="work-card" tabindex="0">
+                        <article class="work-card">
                             <figure class="work-card__media">
                                 <img
                                     class="work-card__image"
-                                    src="./assets/images/product-3.png"
+                                    src="./assets/images/product-3.webp"
+                                    width="1195"
+                                    height="896"
                                     alt="Гриль-зона из нержавеющей стали с порошковой покраской"
                                     loading="lazy"
                                     decoding="async" />
                             </figure>
 
-                            <span class="work-card__num" aria-hidden="true">03</span>
-
-                            <div class="work-card__overlay">
-                                <ul class="work-card__tags" aria-label="Материалы и технологии">
-                                    <li class="work-card__tag">Порошковая покраска</li>
-                                    <li class="work-card__tag">Индивидуальный проект</li>
-                                </ul>
-
+                            <div class="work-card__body">
                                 <h3 class="work-card__title">Гриль-зона</h3>
                                 <p class="work-card__desc">
                                     Нержавеющая сталь и порошковая покраска: плавные линии
                                     и надёжная конструкция для уличной кухни.
                                 </p>
+
+                                <ul class="work-card__tags" role="list" aria-label="Материалы и технологии">
+                                    <li class="work-card__tag">Порошковая покраска</li>
+                                    <li class="work-card__tag">Индивидуальный проект</li>
+                                </ul>
                             </div>
                         </article>
                     </li>
@@ -183,103 +191,176 @@
             </div>
         </section>
 
-        <section class="services" id="services" aria-labelledby="services-title">
+        <section class="services" id="services" aria-labelledby="services-title" data-services-catalog>
             <div class="services__container">
-                <div class="services__heading">
-                    <span class="services__index">02</span>
-                    <h2 class="services__title" id="services-title">Услуги</h2>
-                    <p class="services__note">Производим под ключ</p>
+                <div class="services__heading section-heading">
+                    <span class="services__index section-heading__index">02</span>
+                    <h2 class="services__title section-heading__title" id="services-title">Услуги</h2>
+                    <p class="services__note section-heading__note">Производим под ключ</p>
                 </div>
 
-                <ul class="services__list">
-                    <li class="services__item">
-                        <span class="services__num" aria-hidden="true">01</span>
-                        <h3 class="services__name">Кухни из нержавейки</h3>
-                        <p class="services__desc">
-                            Премиальные кухни по индивидуальным размерам: гарнитуры,
-                            острова и фартуки из нержавеющей стали — единственный
-                            экземпляр под ваш интерьер.
-                        </p>
-                        <ul class="services__tags" aria-label="Материалы и технологии">
-                            <li class="services__tag">Сталь AISI 304</li>
-                            <li class="services__tag">Лазерная резка</li>
-                            <li class="services__tag">Аргонная сварка</li>
-                        </ul>
-                    </li>
+                <div class="services__composition">
+                    <ul class="services__list" role="list">
+                        <li>
+                            <details class="services__item" name="services-catalog" data-service="kitchens" open>
+                                <summary class="services__summary">
+                                    <span>Кухни из нержавейки</span>
+                                    <span class="services__control" aria-hidden="true"></span>
+                                </summary>
+                                <div class="services__panel" id="services-kitchens">
+                                    <div class="services__description">
+                                        <p class="services__desc">
+                                            Премиальные кухни по индивидуальным размерам: гарнитуры,
+                                            острова и фартуки из нержавеющей стали — единственный
+                                            экземпляр под ваш интерьер.
+                                        </p>
+                                        <ul class="services__technologies" role="list" aria-label="Материалы и технологии">
+                                            <li>Сталь AISI 304</li>
+                                            <li>Лазерная резка</li>
+                                            <li>Аргонная сварка</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </details>
+                        </li>
 
-                    <li class="services__item">
-                        <span class="services__num" aria-hidden="true">02</span>
-                        <h3 class="services__name">Столешницы и мойки</h3>
-                        <p class="services__desc">
-                            Цельные столешницы с интегрированными мойками из
-                            высококачественной нержавеющей стали — без стыков,
-                            швов и мест скопления грязи.
-                        </p>
-                        <ul class="services__tags" aria-label="Материалы и технологии">
-                            <li class="services__tag">Сталь AISI 304</li>
-                            <li class="services__tag">Матирование</li>
-                            <li class="services__tag">Гибка на ЧПУ</li>
-                        </ul>
-                    </li>
+                        <li>
+                            <details class="services__item" name="services-catalog" data-service="countertops">
+                                <summary class="services__summary">
+                                    <span>Столешницы и мойки</span>
+                                    <span class="services__control" aria-hidden="true"></span>
+                                </summary>
+                                <div class="services__panel" id="services-countertops">
+                                    <div class="services__description">
+                                        <p class="services__desc">
+                                            Цельные столешницы с интегрированными мойками из
+                                            высококачественной нержавеющей стали — без стыков,
+                                            швов и мест скопления грязи.
+                                        </p>
+                                        <ul class="services__technologies" role="list" aria-label="Материалы и технологии">
+                                            <li>Сталь AISI 304</li>
+                                            <li>Матирование</li>
+                                            <li>Гибка на ЧПУ</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </details>
+                        </li>
 
-                    <li class="services__item">
-                        <span class="services__num" aria-hidden="true">03</span>
-                        <h3 class="services__name">Гриль-зоны</h3>
-                        <p class="services__desc">
-                            Гриль-зоны и мангальные зоны для дома и улицы: плавные
-                            линии, надёжная конструкция и стойкость к жару
-                            и атмосферным воздействиям.
-                        </p>
-                        <ul class="services__tags" aria-label="Материалы и технологии">
-                            <li class="services__tag">Нержавеющая сталь</li>
-                            <li class="services__tag">Порошковая покраска</li>
-                        </ul>
-                    </li>
+                        <li>
+                            <details class="services__item" name="services-catalog" data-service="grills">
+                                <summary class="services__summary">
+                                    <span>Гриль-зоны</span>
+                                    <span class="services__control" aria-hidden="true"></span>
+                                </summary>
+                                <div class="services__panel" id="services-grills">
+                                    <div class="services__description">
+                                        <p class="services__desc">
+                                            Гриль-зоны и мангальные зоны для дома и улицы: плавные
+                                            линии, надёжная конструкция и стойкость к жару
+                                            и атмосферным воздействиям.
+                                        </p>
+                                        <ul class="services__technologies" role="list" aria-label="Материалы и технологии">
+                                            <li>Нержавеющая сталь</li>
+                                            <li>Порошковая покраска</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </details>
+                        </li>
 
-                    <li class="services__item">
-                        <span class="services__num" aria-hidden="true">04</span>
-                        <h3 class="services__name">Нейтральное оборудование</h3>
-                        <p class="services__desc">
-                            Оборудование для ресторанов, баров и отелей: моечные
-                            ванны, столы, полки и вытяжные зонты для объектов
-                            с интенсивной эксплуатацией.
-                        </p>
-                        <ul class="services__tags" aria-label="Материалы и технологии">
-                            <li class="services__tag">Сталь AISI 304 / 430</li>
-                            <li class="services__tag">HoReCa</li>
-                            <li class="services__tag">Санитарная обработка</li>
-                        </ul>
-                    </li>
+                        <li>
+                            <details class="services__item" name="services-catalog" data-service="equipment">
+                                <summary class="services__summary">
+                                    <span>Нейтральное оборудование</span>
+                                    <span class="services__control" aria-hidden="true"></span>
+                                </summary>
+                                <div class="services__panel" id="services-equipment">
+                                    <div class="services__description">
+                                        <p class="services__desc">
+                                            Оборудование для ресторанов, баров и отелей: моечные
+                                            ванны, столы, полки и вытяжные зонты для объектов
+                                            с интенсивной эксплуатацией.
+                                        </p>
+                                        <ul class="services__technologies" role="list" aria-label="Материалы и технологии">
+                                            <li>Сталь AISI 304 / 430</li>
+                                            <li>HoReCa</li>
+                                            <li>Санитарная обработка</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </details>
+                        </li>
 
-                    <li class="services__item">
-                        <span class="services__num" aria-hidden="true">05</span>
-                        <h3 class="services__name">Стеллажи и полки</h3>
-                        <p class="services__desc">
-                            Стеллажи, полки и каркасы любых габаритов: идеальная
-                            геометрия после ЧПУ-гибки и стабильность формы
-                            под нагрузкой.
-                        </p>
-                        <ul class="services__tags" aria-label="Материалы и технологии">
-                            <li class="services__tag">ЧПУ-гибка</li>
-                            <li class="services__tag">Точечная сварка</li>
-                        </ul>
-                    </li>
+                        <li>
+                            <details class="services__item" name="services-catalog" data-service="shelving">
+                                <summary class="services__summary">
+                                    <span>Стеллажи и полки</span>
+                                    <span class="services__control" aria-hidden="true"></span>
+                                </summary>
+                                <div class="services__panel" id="services-shelving">
+                                    <div class="services__description">
+                                        <p class="services__desc">
+                                            Стеллажи, полки и каркасы любых габаритов: идеальная
+                                            геометрия после ЧПУ-гибки и стабильность формы
+                                            под нагрузкой.
+                                        </p>
+                                        <ul class="services__technologies" role="list" aria-label="Материалы и технологии">
+                                            <li>ЧПУ-гибка</li>
+                                            <li>Точечная сварка</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </details>
+                        </li>
 
-                    <li class="services__item">
-                        <span class="services__num" aria-hidden="true">06</span>
-                        <h3 class="services__name">Изделия по чертежам</h3>
-                        <p class="services__desc">
-                            Реализуем любые идеи по вашим эскизам и чертежам:
-                            от точного исполнения проекта дизайнера
-                            до единичной детали по образцу.
-                        </p>
-                        <ul class="services__tags" aria-label="Материалы и технологии">
-                            <li class="services__tag">По ТЗ заказчика</li>
-                            <li class="services__tag">Лазерная резка</li>
-                            <li class="services__tag">Финишная обработка</li>
-                        </ul>
-                    </li>
-                </ul>
+                        <li>
+                            <details class="services__item" name="services-catalog" data-service="custom">
+                                <summary class="services__summary">
+                                    <span>Изделия по чертежам</span>
+                                    <span class="services__control" aria-hidden="true"></span>
+                                </summary>
+                                <div class="services__panel" id="services-custom">
+                                    <div class="services__description">
+                                        <p class="services__desc">
+                                            Реализуем любые идеи по вашим эскизам и чертежам:
+                                            от точного исполнения проекта дизайнера
+                                            до единичной детали по образцу.
+                                        </p>
+                                        <ul class="services__technologies" role="list" aria-label="Материалы и технологии">
+                                            <li>По ТЗ заказчика</li>
+                                            <li>Лазерная резка</li>
+                                            <li>Финишная обработка</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </details>
+                        </li>
+                    </ul>
+
+                    <div class="services__visual">
+                        <div class="services__media">
+                            <img class="services__image" src="./assets/images/hero-poster.webp"
+                                alt="Сварщик в защитной маске работает с металлической деталью" decoding="async"
+                                data-service-photo="kitchens" data-active />
+                            <img class="services__image" src="./assets/images/product-2.webp"
+                                alt="Моечные ванны из нержавеющей стали" decoding="async"
+                                data-service-photo="countertops" aria-hidden="true" />
+                            <img class="services__image" src="./assets/images/product-3.webp"
+                                alt="Гриль-зона из нержавеющей стали" decoding="async"
+                                data-service-photo="grills" aria-hidden="true" />
+                            <img class="services__image" src="./assets/images/product-1.webp"
+                                alt="Табурет из нержавеющей стали" decoding="async"
+                                data-service-photo="equipment" aria-hidden="true" />
+                            <img class="services__image" src="./assets/images/services-placeholder-5.jpg"
+                                alt="Сварочная дуга рядом со струбциной" decoding="async"
+                                data-service-photo="shelving" aria-hidden="true" />
+                            <img class="services__image" src="./assets/images/services-placeholder-6.jpg"
+                                alt="Рука сварщика со сварочной горелкой" decoding="async"
+                                data-service-photo="custom" aria-hidden="true" />
+                        </div>
+                    </div>
+                </div>
 
                 <div class="services__cta">
                     <p class="services__cta-text">
@@ -293,10 +374,10 @@
 
         <section class="about" id="about" aria-labelledby="about-title">
             <div class="about__container">
-                <div class="about__heading">
-                    <span class="about__index">03</span>
-                    <h2 class="about__title" id="about-title">О нас</h2>
-                    <p class="about__note">Ателье металла полного цикла</p>
+                <div class="about__heading section-heading">
+                    <span class="about__index section-heading__index">03</span>
+                    <h2 class="about__title section-heading__title" id="about-title">О нас</h2>
+                    <p class="about__note section-heading__note">Ателье металла полного цикла</p>
                 </div>
 
                 <div class="about__intro">
@@ -437,10 +518,10 @@
 
         <section class="contacts" id="contacts" aria-labelledby="contacts-title">
             <div class="contacts__container">
-                <div class="contacts__heading">
-                    <span class="contacts__index">04</span>
-                    <h2 class="contacts__title" id="contacts-title">Контакты</h2>
-                    <p class="contacts__note">Обсудим ваш проект</p>
+                <div class="contacts__heading section-heading">
+                    <span class="contacts__index section-heading__index">04</span>
+                    <h2 class="contacts__title section-heading__title" id="contacts-title">Контакты</h2>
+                    <p class="contacts__note section-heading__note">Обсудим ваш проект</p>
                 </div>
 
                 <div class="contacts__grid">
@@ -455,7 +536,7 @@
                                 </span>
                                 <span class="contacts__item-body">
                                     <span class="contacts__item-label">Адрес</span>
-                                    <span class="contacts__item-value">Санкт-Петербург, Большой пр. В.О., 80</span>
+                                    <span class="contacts__item-value">Ленинградская область, м.о. Гатчинский, пос. Новый Свет, д. 100/51 (массив 52)</span>
                                 </span>
                             </li>
 
@@ -467,7 +548,7 @@
                                 </span>
                                 <span class="contacts__item-body">
                                     <span class="contacts__item-label">Телефон</span>
-                                    <a class="contacts__item-value contacts__item-link" href="tel:+78125550000">+7 812 555-00-00</a>
+                                    <a class="contacts__item-value contacts__item-link" href="tel:+79312023578">+7 931 202-35-78</a>
                                 </span>
                             </li>
 
@@ -509,7 +590,7 @@
                                 Покажем образцы металла и готовые изделия, обсудим задачу и рассчитаем стоимость.
                             </p>
                             <div class="contacts__showroom-actions">
-                                <a class="btn btn--primary" href="tel:+78125550000">Позвонить</a>
+                                <a class="btn btn--primary" href="tel:+79312023578">Позвонить</a>
                                 <a class="btn btn--ghost" href="mailto:hello@bestmetal.ru">Написать</a>
                             </div>
                         </div>
@@ -517,14 +598,14 @@
                         <div class="contacts__map">
                             <iframe
                                 class="contacts__map-frame"
-                                title="Карта: Санкт-Петербург, Большой проспект В.О., 80"
-                                src="https://www.openstreetmap.org/export/embed.html?bbox=30.2250%2C59.9330%2C30.2650%2C59.9490&layer=mapnik&marker=59.9410%2C30.2450"
+                                title="Карта: Ленинградская область, м.о. Гатчинский, пос. Новый Свет, д. 100/51 (массив 52)"
+                                src="https://yandex.ru/map-widget/v1/?mode=search&text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%BC.%D0%BE.%20%D0%93%D0%B0%D1%82%D1%87%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C%20%D0%BF%D0%BE%D1%81.%20%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%A1%D0%B2%D0%B5%D1%82%2C%20%D0%B4.%20100%2F51%20%28%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%2052%29"
                                 loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
                                 allowfullscreen></iframe>
                             <a
                                 class="contacts__map-link"
-                                href="https://yandex.ru/maps/?text=Санкт-Петербург%2C%20Большой%20проспект%20В.О.%2C%2080"
+                                href="https://yandex.ru/maps/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%BC.%D0%BE.%20%D0%93%D0%B0%D1%82%D1%87%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C%20%D0%BF%D0%BE%D1%81.%20%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%A1%D0%B2%D0%B5%D1%82%2C%20%D0%B4.%20100%2F51%20%28%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%2052%29"
                                 target="_blank"
                                 rel="noopener noreferrer">
                                 Открыть в Яндекс Картах

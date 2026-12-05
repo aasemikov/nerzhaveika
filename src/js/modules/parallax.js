@@ -1,51 +1,46 @@
 import { $ } from '../utils/dom.js';
 
-const SELECTOR_HERO = '.hero';
-
-// Коэффициенты смещения слоёв (0 — слой «приклеен» к секции, 1 — скроллится вместе со страницей)
-const SPEED_VIDEO = 0.35;
-const SPEED_OVERLAY = 0.2;
-const SPEED_CONTENT = 0.5;
-
 export const initParallax = () => {
-    const hero = $(SELECTOR_HERO);
-
+    const hero = $('.hero');
     if (!hero) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const video = $('.hero__video', hero);
+    const media = $('.hero__media', hero);
     const overlay = $('.hero__overlay', hero);
     const content = $('.hero__content', hero);
+    let height = 0;
+    let previousY = null;
+    let hasTransforms = false;
 
-    let ticking = false;
+    return {
+        measure() {
+            height = hero.offsetHeight;
+            previousY = null;
+        },
 
-    const update = () => {
-        ticking = false;
+        update(scrollY) {
+            const y = Math.max(0, scrollY);
+            if (y >= height || y === previousY) return;
 
-        const y = window.scrollY;
+            if (media) media.style.translate = `0 ${y * 0.35}px`;
+            if (overlay) overlay.style.translate = `0 ${y * 0.2}px`;
+            if (content) {
+                content.style.translate = `0 ${y * 0.5}px`;
+                content.style.opacity = Math.max(0, 1 - y / (height * 0.7));
+            }
 
-        // Пока герой не ушёл из вьюпорта
-        if (y > hero.offsetHeight) return;
+            previousY = y;
+            hasTransforms = true;
+        },
 
-        // Свойство `translate` не конфликтует с transform-анимацией hero-zoom на видео
-        if (video) video.style.translate = `0 ${y * SPEED_VIDEO}px`;
-        if (overlay) overlay.style.translate = `0 ${y * SPEED_OVERLAY}px`;
+        reset() {
+            if (!hasTransforms) return;
 
-        if (content) {
-            content.style.translate = `0 ${y * SPEED_CONTENT}px`;
-            content.style.opacity = String(Math.max(0, 1 - y / (hero.offsetHeight * 0.7)));
+            media?.style.removeProperty('translate');
+            overlay?.style.removeProperty('translate');
+            content?.style.removeProperty('translate');
+            content?.style.removeProperty('opacity');
+            previousY = null;
+            hasTransforms = false;
         }
     };
-
-    const onScroll = () => {
-        if (ticking) return;
-
-        ticking = true;
-        requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    update();
 };

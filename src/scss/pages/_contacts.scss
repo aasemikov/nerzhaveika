@@ -3,28 +3,14 @@
 
 // Секция «Контакты»: полноэкранный блок с контактами,
 // CTA-карточкой шоурума и картой проезда.
-// Токены маппятся на SCSS-переменные Hero и повторяют дизайн-систему.
 .contacts {
-    --contacts-bg: #{$color-bg};
-    --contacts-surface: #{$color-surface};
-    --contacts-text: #{$color-text};
-    --contacts-text-muted: #{$color-text-muted};
-    --contacts-line: #{$color-line};
-    --contacts-steel: #{$color-steel};
-    --contacts-steel-light: #{$color-steel-light};
-    --contacts-ghost-bg: rgba(244, 246, 248, 0.04);
-    --contacts-ghost-border: rgba(244, 246, 248, 0.32);
-    --contacts-transition: #{$transition};
-
     display: flex;
     flex-direction: column;
-    width: 100vw;
-    height: 100vh; /* фолбэк для старых браузеров */
-    height: 100svh;
-    overflow: hidden;
-    background-color: var(--contacts-bg);
-    border-top: 1px solid var(--contacts-line);
-    scroll-margin-top: calc(#{$header-height} + 16px);
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: $color-bg;
+    border-top: 1px solid $color-line;
 
     &__container {
         @include container;
@@ -37,40 +23,8 @@
     }
 
     &__heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
         flex-shrink: 0;
         margin-bottom: clamp(12px, 2.4vh, 26px);
-    }
-
-    &__index {
-        @include font-primary(500);
-        font-size: 12px;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: var(--contacts-steel);
-        white-space: nowrap;
-    }
-
-    &__title {
-        @include font-heading;
-        font-size: clamp(26px, 2vw + 2.4vh, 48px);
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-        color: var(--contacts-text);
-    }
-
-    &__note {
-        @include font-primary(400);
-        margin: 0;
-        font-size: 13px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--contacts-text-muted);
-        white-space: nowrap;
     }
 
     // Сетка «информация + шоурум с картой» занимает свободную высоту секции
@@ -112,9 +66,9 @@
         width: clamp(40px, 3.6vw, 48px);
         height: clamp(40px, 3.6vw, 48px);
         border-radius: $radius;
-        border: 1px solid var(--contacts-ghost-border);
-        background-color: var(--contacts-ghost-bg);
-        color: var(--contacts-steel);
+        border: 1px solid $color-ghost-border;
+        background-color: $color-ghost-bg;
+        color: $color-steel;
 
         svg {
             width: 18px;
@@ -134,23 +88,24 @@
         font-size: clamp(10px, 0.7vw + 0.2vh, 11px);
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: var(--contacts-text-muted);
+        color: $color-text-muted;
     }
 
     &__item-value {
         @include font-primary(400);
         font-size: clamp(14px, 1vw + 0.8vh, 17px);
         line-height: 1.4;
-        color: var(--contacts-text);
+        overflow-wrap: anywhere;
+        color: $color-text;
     }
 
     &__item-link {
-        color: var(--contacts-steel-light);
+        color: $color-steel-light;
         text-decoration: none;
-        transition: color var(--contacts-transition);
+        transition: color $transition;
 
         &:hover {
-            color: var(--contacts-text);
+            color: $color-text;
         }
     }
 
@@ -160,7 +115,7 @@
         max-width: 360px;
         font-size: clamp(12px, 0.8vw + 0.5vh, 14px);
         line-height: 1.65;
-        color: var(--contacts-text-muted);
+        color: $color-text-muted;
     }
 
     // Карточка шоурума: CTA + карта проезда
@@ -170,8 +125,8 @@
         gap: clamp(14px, 2vh, 22px);
         min-width: 0;
         padding: clamp(18px, 2vw, 30px);
-        background-color: var(--contacts-surface);
-        border: 1px solid var(--contacts-line);
+        background-color: $color-surface;
+        border: 1px solid $color-line;
         border-radius: 16px;
     }
 
@@ -187,7 +142,7 @@
         font-size: 11px;
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: var(--contacts-steel);
+        color: $color-steel;
     }
 
     &__showroom-title {
@@ -195,7 +150,7 @@
         font-size: clamp(20px, 1.6vw + 1.4vh, 30px);
         text-transform: uppercase;
         letter-spacing: -0.01em;
-        color: var(--contacts-text);
+        color: $color-text;
     }
 
     &__showroom-desc {
@@ -204,7 +159,7 @@
         max-width: 420px;
         font-size: clamp(13px, 0.9vw + 0.6vh, 15px);
         line-height: 1.6;
-        color: var(--contacts-text-muted);
+        color: $color-text-muted;
     }
 
     &__showroom-actions {
@@ -220,8 +175,8 @@
         min-height: clamp(190px, 28vh, 300px);
         overflow: hidden;
         border-radius: 12px;
-        border: 1px solid var(--contacts-line);
-        background-color: var(--contacts-ghost-bg);
+        border: 1px solid $color-line;
+        background-color: $color-ghost-bg;
     }
 
     &__map-frame {
@@ -238,10 +193,11 @@
         right: 10px;
         bottom: 10px;
         z-index: 2;
+        max-width: calc(100% - 20px);
         @include font-primary(500);
         padding: 8px 14px;
         border-radius: $radius;
-        border: 1px solid var(--contacts-ghost-border);
+        border: 1px solid $color-ghost-border;
         background-color: rgba(10, 12, 14, 0.72);
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
@@ -249,12 +205,12 @@
         letter-spacing: 0.1em;
         text-transform: uppercase;
         text-decoration: none;
-        color: var(--contacts-steel-light);
-        transition: border-color var(--contacts-transition), color var(--contacts-transition);
+        color: $color-steel-light;
+        transition: border-color $transition, color $transition;
 
         &:hover {
-            border-color: var(--contacts-steel);
-            color: var(--contacts-text);
+            border-color: $color-steel;
+            color: $color-text;
         }
     }
 
@@ -266,17 +222,17 @@
         flex-shrink: 0;
         margin-top: clamp(12px, 2vh, 20px);
         padding-top: clamp(12px, 2vh, 20px);
-        border-top: 1px solid var(--contacts-line);
+        border-top: 1px solid $color-line;
         @include font-primary(400);
         font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--contacts-text-muted);
+        color: $color-text-muted;
     }
 }
 
 // Десктоп: информация 40%, шоурум 60%
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 641px) and (max-height: 640px) {
     .contacts {
         &__grid {
             grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -323,8 +279,7 @@
     }
 }
 
-// Короткие экраны (альбомные телефоны, низкие окна):
-// переводим сетку в две колонки и сжимаем контент
+// На коротких экранах уменьшаем отступы, сохраняя место для карты.
 @media (max-height: 640px) {
     .contacts {
         &__container {
@@ -344,7 +299,6 @@
         }
 
         &__grid {
-            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
             gap: 16px;
         }
 

@@ -8,7 +8,6 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: opacity;
 
     &--visible {
         opacity: 1;
@@ -16,7 +15,8 @@
 
     &__bar {
         height: 100%;
-        width: 0%;
+        transform: scaleX(var(--scroll-progress, 0));
+        transform-origin: left center;
         background: linear-gradient(90deg,
                 #ffffff 0%,
                 #c6cdd5 24%,
@@ -29,7 +29,7 @@
         animation: title-shine 14s linear infinite;
         box-shadow: 0 0 12px rgba(244, 246, 248, 0.4),
             0 0 24px rgba(154, 165, 176, 0.3);
-        will-change: width;
+        will-change: transform;
     }
 
     @media (prefers-reduced-motion: reduce) {
