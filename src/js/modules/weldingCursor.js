@@ -2,8 +2,8 @@ const heatLifetime = 1500;
 const flashLifetime = 110;
 const sparkInterval = 34;
 const maxSparks = 160;
-const maxSeams = 16;
-const maxSeamPoints = 1200;
+const coolingSteps = 24;
+const cornerReach = 12;
 const minPointSpacing = 1.5;
 const sparkGravity = 420;
 
@@ -23,21 +23,111 @@ const isEditingTarget = (target) => {
     return element?.isContentEditable || field?.localName === 'textarea' || textInputTypes.has(field?.type);
 };
 
-const createSeamPath = (points) => {
-    const path = new Path2D();
-    const first = points[0];
-    const last = points.at(-1);
-    path.moveTo(first.x, first.y);
+const distanceBetween = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
 
-    // Consecutive curves meet at the midpoint and share a tangent there.
-    for (let index = 1; index < points.length - 1; index += 1) {
+const interpolate = (start, end, fraction) => start + (end - start) * fraction;
+
+const sampleSeam = (points) => {
+    const samples = [];
+    for (let index = 0; index < points.length; index += 1) {
         const point = points[index];
         const next = points[index + 1];
-        path.quadraticCurveTo(point.x, point.y, (point.x + next.x) / 2, (point.y + next.y) / 2);
+        if (index === 0 || point.move) {
+            // A movement heats the whole new segment at once, including a jump after a pause.
+            const bornAt = next && !next.move ? next.bornAt : point.bornAt;
+            samples.push({ ...point, bornAt, move: true });
+            continue;
+        }
+        if (!next || next.move) {
+            samples.push(point);
+            continue;
+        }
+
+        // Blend geometry and ages around the join, leaving the rest of each segment at its event time.
+        const previous = points[index - 1];
+        const incoming = Math.min(0.5, cornerReach / distanceBetween(point, previous));
+        const outgoing = Math.min(0.5, cornerReach / distanceBetween(point, next));
+        const start = {
+            x: interpolate(point.x, previous.x, incoming),
+            y: interpolate(point.y, previous.y, incoming),
+            bornAt: point.bornAt,
+        };
+        const endX = interpolate(point.x, next.x, outgoing);
+        const endY = interpolate(point.y, next.y, outgoing);
+        samples.push(start);
+        const bend = Math.hypot(start.x - 2 * point.x + endX, start.y - 2 * point.y + endY);
+        const steps = Math.max(1, Math.ceil(Math.sqrt(bend)));
+
+        for (let step = 1; step <= steps; step += 1) {
+            const t = step / steps;
+            const u = 1 - t;
+            samples.push({
+                x: u * u * start.x + 2 * u * t * point.x + t * t * endX,
+                y: u * u * start.y + 2 * u * t * point.y + t * t * endY,
+                bornAt: interpolate(point.bornAt, next.bornAt, t),
+            });
+        }
     }
 
-    path.lineTo(last.x, last.y);
+    return samples;
+};
+
+const createSeamPath = (samples, earliest) => {
+    const path = new Path2D();
+    let needsStart = true;
+
+    for (let index = 1; index < samples.length; index += 1) {
+        const point = samples[index];
+        if (point.move) needsStart = true;
+        if (point.move || point.bornAt < earliest) continue;
+
+        if (needsStart) {
+            const previous = samples[index - 1];
+            const fraction = previous.bornAt < earliest ? (earliest - previous.bornAt) / (point.bornAt - previous.bornAt) : 0;
+            path.moveTo(interpolate(previous.x, point.x, fraction), interpolate(previous.y, point.y, fraction));
+            needsStart = false;
+        }
+        path.lineTo(point.x, point.y);
+    }
+
     return path;
+};
+
+const remainingHeat = (bornAt, now) => Math.max(0, 1 - (now - bornAt) / heatLifetime);
+
+const createSeamPasses = (samples, now) => {
+    const coldest = remainingHeat(samples[0].bornAt, now);
+    const hottest = remainingHeat(samples.at(-1).bornAt, now);
+    const passes = [];
+    if (coldest > 0) {
+        passes.push({ path: createSeamPath(samples, samples[0].bornAt), coverage: coldest });
+    }
+
+    for (let step = Math.floor(coldest * coolingSteps) + 1; step / coolingSteps < hottest; step += 1) {
+        const coverage = step / coolingSteps;
+        const earliest = now - (1 - coverage) * heatLifetime;
+        passes.push({ path: createSeamPath(samples, earliest), coverage });
+    }
+    if (hottest > coldest) {
+        passes.push({ path: createSeamPath(samples, samples.at(-1).bornAt), coverage: hottest });
+    }
+
+    return passes;
+};
+
+const strokeSeam = (context, passes, color, width, opacity, cooling = 1) => {
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    let previousOpacity = 0;
+
+    // Nested strokes retain continuous joins. Each pass adds only the extra opacity it needs.
+    for (const { path, coverage } of passes) {
+        const fade = coverage * coverage * (3 - 2 * coverage);
+        const nextOpacity = opacity * fade ** cooling;
+        context.globalAlpha = (nextOpacity - previousOpacity) / (1 - previousOpacity);
+        context.stroke(path);
+        previousOpacity = nextOpacity;
+    }
 };
 
 const createSpark = ({ x, y }, startedAt) => {
@@ -91,37 +181,24 @@ const drawFlash = (context, { x, y }, strength) => {
 };
 
 const drawSeam = (context, seam, now) => {
-    const heat = 1 - (now - (seam.finishedAt ?? now)) / heatLifetime;
-    const first = seam.points[0];
-    const hotColor = `rgb(${Math.round(125 + 130 * heat)}, ${Math.round(44 + 150 * heat)}, ${Math.round(23 + 115 * heat)})`;
-
-    if (seam.points.length === 1) {
+    if (!seam.hasMovement) {
+        const heat = remainingHeat(seam.startedAt, now);
         context.beginPath();
-        context.globalAlpha = heat;
-        context.fillStyle = hotColor;
-        context.arc(first.x, first.y, 1 + heat, 0, Math.PI * 2);
+        context.globalAlpha = heat ** 2;
+        context.fillStyle = '#ffc290';
+        context.arc(seam.origin.x, seam.origin.y, 1 + heat, 0, Math.PI * 2);
         context.fill();
-    } else {
-        seam.path ??= createSeamPath(seam.points);
-        context.globalAlpha = heat ** 2 * 0.22;
-        context.strokeStyle = hotColor;
-        context.lineWidth = 7;
-        context.stroke(seam.path);
-
-        context.globalAlpha = heat * 0.85;
-        context.strokeStyle = '#48201c';
-        context.lineWidth = 3.6;
-        context.stroke(seam.path);
-
-        context.globalAlpha = heat * 0.95;
-        context.strokeStyle = hotColor;
-        context.lineWidth = 2;
-        context.stroke(seam.path);
+    } else if (seam.points.length > 1) {
+        seam.samples ??= sampleSeam(seam.points);
+        const passes = createSeamPasses(seam.samples, now);
+        strokeSeam(context, passes, '#ffb987', 7, 0.22, 2);
+        strokeSeam(context, passes, '#48201c', 3.6, 0.85);
+        strokeSeam(context, passes, '#ffc290', 2, 0.95, 2);
     }
 
     const flashAge = now - seam.startedAt;
-    if (seam.flash && flashAge < flashLifetime) {
-        drawFlash(context, first, (1 - flashAge / flashLifetime) ** 2);
+    if (flashAge < flashLifetime) {
+        drawFlash(context, seam.origin, (1 - flashAge / flashLifetime) ** 2);
     }
 };
 
@@ -156,20 +233,33 @@ export const initWeldingCursor = (reducedMotion) => {
         if (sparks.length > maxSparks) sparks.splice(0, sparks.length - maxSparks);
     };
 
-    const startSeam = (point, now, flash = false) => {
-        const seam = { points: [point], startedAt: now, flash };
+    const startSeam = (point, now) => {
+        const seam = { origin: point, points: [{ ...point, bornAt: now }], startedAt: now, hasMovement: false };
         seams.push(seam);
-        if (seams.length > maxSeams) seams.shift();
         return seam;
     };
 
-    const appendSeamPoint = (seam, point, force = false) => {
+    const appendSeamPoint = (seam, point, now, move = false) => {
         const last = seam.points.at(-1);
-        if (Math.hypot(point.x - last.x, point.y - last.y) < (force ? 0.01 : minPointSpacing)) return;
+        if (!move && distanceBetween(last, point) < minPointSpacing) return;
 
-        seam.points.push(point);
-        if (seam.points.length > maxSeamPoints) seam.points.shift();
-        seam.path = undefined;
+        seam.points.push({ ...point, bornAt: now, move });
+        if (!move) seam.hasMovement = true;
+        seam.samples = undefined;
+    };
+
+    const keepSeam = (seam, cutoff) => {
+        const active = seam === activePointer?.seam;
+        const firstLive = seam.points.findIndex((point) => point.bornAt > cutoff);
+        if (firstLive === -1 && !active) return false;
+
+        // Two earlier points preserve the tangent and blend into the first live segment.
+        const drop = firstLive === -1 ? seam.points.length - 1 : firstLive - 2;
+        if (drop > 0) {
+            seam.points.splice(0, drop);
+            seam.samples = undefined;
+        }
+        return true;
     };
 
     const clear = () => {
@@ -188,7 +278,7 @@ export const initWeldingCursor = (reducedMotion) => {
         // A pointer event can create particles during the same frame as the rAF callback.
         const now = performance.now();
         frameId = undefined;
-        seams = seams.filter((seam) => seam.finishedAt === undefined || now - seam.finishedAt < heatLifetime);
+        seams = seams.filter((seam) => keepSeam(seam, now - heatLifetime));
         sparks = sparks.filter((spark) => now - spark.startedAt < spark.lifetime);
 
         if (!activePointer && !seams.length && !sparks.length) {
@@ -249,7 +339,7 @@ export const initWeldingCursor = (reducedMotion) => {
             pointerId,
             scrollX: window.scrollX,
             scrollY: window.scrollY,
-            seam: startSeam(point, now, true),
+            seam: startSeam(point, now),
         };
         root.classList.add('welding-pointer--active');
         emitSparks(point, now, 13);
@@ -257,14 +347,8 @@ export const initWeldingCursor = (reducedMotion) => {
         if (frameId === undefined) frameId = requestAnimationFrame(render);
     };
 
-    const stopWelding = (event) => {
+    const stopWelding = () => {
         if (!activePointer) return;
-
-        const { seam, scrollX, scrollY } = activePointer;
-        if (event?.type === 'pointerup' && scrollX === window.scrollX && scrollY === window.scrollY) {
-            appendSeamPoint(seam, pagePoint(event.clientX, event.clientY), true);
-        }
-        seam.finishedAt = performance.now();
         activePointer = undefined;
         root.classList.remove('welding-pointer--active');
     };
@@ -278,22 +362,21 @@ export const initWeldingCursor = (reducedMotion) => {
         }
 
         const { clientX, clientY } = event;
+        const now = performance.now();
         if (activePointer.scrollX !== window.scrollX || activePointer.scrollY !== window.scrollY) {
-            // After scrolling, start a separate line instead of drawing across the scrolled distance.
-            const now = performance.now();
-            activePointer.seam.finishedAt = now;
-            activePointer.seam = startSeam(pagePoint(activePointer.clientX, activePointer.clientY), now);
+            // Keep the existing trace anchored to the page without drawing across the scroll jump.
+            appendSeamPoint(activePointer.seam, pagePoint(activePointer.clientX, activePointer.clientY), now, true);
             activePointer.scrollX = window.scrollX;
             activePointer.scrollY = window.scrollY;
         }
 
-        appendSeamPoint(activePointer.seam, pagePoint(clientX, clientY));
+        appendSeamPoint(activePointer.seam, pagePoint(clientX, clientY), now);
         activePointer.clientX = clientX;
         activePointer.clientY = clientY;
     };
 
     const cancelPointer = (event) => {
-        if (event.pointerId === activePointer?.pointerId) stopWelding(event);
+        if (event.pointerId === activePointer?.pointerId) stopWelding();
     };
 
     const leaveViewport = (event) => {
