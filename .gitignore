@@ -1,7 +1,6 @@
 node_modules/
 
-src/css/main.css
-src/css/main.css.map
+/css/main.css.map
 
 .DS_Store
 Thumbs.db
