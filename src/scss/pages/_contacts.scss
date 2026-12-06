@@ -1,54 +1,53 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-// Секция «Контакты»: полноэкранный блок с контактами,
-// CTA-карточкой шоурума и картой проезда.
+// Секция «Контакты»: реквизиты и карточка шоурума с картой.
 .contacts {
-    display: flex;
-    flex-direction: column;
+    position: relative;
     width: 100%;
-    min-height: 100vh;
-    min-height: 100svh;
     background-color: $color-bg;
     border-top: 1px solid $color-line;
 
     &__container {
         @include container;
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        min-height: 0;
         width: 100%;
-        padding-block: clamp(20px, 3.5vh, 48px);
+        padding-block: clamp(56px, 9vh, 120px);
     }
 
     &__heading {
-        flex-shrink: 0;
-        margin-bottom: clamp(12px, 2.4vh, 26px);
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: clamp(12px, 2.5vw, 36px);
+        margin-bottom: clamp(32px, 5vh, 64px);
+        padding-bottom: clamp(16px, 2.5vh, 28px);
+        border-bottom: 1px solid $color-line;
     }
 
-    // Сетка «информация + шоурум с картой» занимает свободную высоту секции
+    &__title {
+        font-size: clamp(34px, 5vw, 72px);
+    }
+
     &__grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: clamp(20px, 3vw, 40px);
-        align-content: center;
-        flex: 1;
-        min-height: 0;
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
     }
 
     &__info {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: clamp(20px, 3vh, 32px);
+        gap: clamp(24px, 4vh, 40px);
         min-width: 0;
     }
 
     &__list {
         display: grid;
-        gap: clamp(14px, 2vh, 22px);
         margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid $color-line;
     }
 
     &__item {
@@ -56,6 +55,8 @@
         align-items: center;
         gap: clamp(12px, 1.4vw, 16px);
         min-width: 0;
+        padding-block: clamp(14px, 2vh, 20px);
+        border-bottom: 1px solid $color-line;
     }
 
     &__item-icon {
@@ -94,7 +95,7 @@
     &__item-value {
         @include font-primary(400);
         font-size: clamp(14px, 1vw + 0.8vh, 17px);
-        line-height: 1.4;
+        line-height: 1.5;
         overflow-wrap: anywhere;
         color: $color-text;
     }
@@ -107,27 +108,30 @@
         &:hover {
             color: $color-text;
         }
+
+        &:focus-visible {
+            outline: 2px solid $color-steel-light;
+            outline-offset: 4px;
+        }
     }
 
     &__hint {
         @include font-primary(400);
         margin: 0;
-        max-width: 360px;
-        font-size: clamp(12px, 0.8vw + 0.5vh, 14px);
+        max-width: 48ch;
+        font-size: clamp(13px, 0.8vw + 0.5vh, 15px);
         line-height: 1.65;
         color: $color-text-muted;
     }
 
-    // Карточка шоурума: CTA + карта проезда
     &__showroom {
         display: flex;
         flex-direction: column;
-        gap: clamp(14px, 2vh, 22px);
+        gap: clamp(16px, 2.5vh, 24px);
         min-width: 0;
-        padding: clamp(18px, 2vw, 30px);
+        padding: clamp(20px, 3vw, 40px);
         background-color: $color-surface;
         border: 1px solid $color-line;
-        border-radius: 16px;
     }
 
     &__showroom-head {
@@ -147,6 +151,7 @@
 
     &__showroom-title {
         @include font-heading;
+        margin: 0;
         font-size: clamp(20px, 1.6vw + 1.4vh, 30px);
         text-transform: uppercase;
         letter-spacing: -0.01em;
@@ -156,7 +161,7 @@
     &__showroom-desc {
         @include font-primary(400);
         margin: 0;
-        max-width: 420px;
+        max-width: 52ch;
         font-size: clamp(13px, 0.9vw + 0.6vh, 15px);
         line-height: 1.6;
         color: $color-text-muted;
@@ -166,15 +171,19 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: clamp(2px, 0.4vh, 4px);
+        margin-top: 2px;
+
+        .btn:focus-visible {
+            outline: 2px solid $color-steel-light;
+            outline-offset: 4px;
+        }
     }
 
     &__map {
         position: relative;
-        flex: 1;
-        min-height: clamp(190px, 28vh, 300px);
+        min-width: 0;
+        min-height: clamp(220px, 32vw, 420px);
         overflow: hidden;
-        border-radius: 12px;
         border: 1px solid $color-line;
         background-color: $color-ghost-bg;
     }
@@ -198,7 +207,7 @@
         padding: 8px 14px;
         border-radius: $radius;
         border: 1px solid $color-ghost-border;
-        background-color: rgba(10, 12, 14, 0.72);
+        background-color: rgba(10, 12, 14, 0.82);
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
         font-size: 11px;
@@ -212,51 +221,59 @@
             border-color: $color-steel;
             color: $color-text;
         }
+
+        &:focus-visible {
+            outline: 2px solid $color-steel-light;
+            outline-offset: 3px;
+        }
     }
 
     &__bottom {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        flex-shrink: 0;
-        margin-top: clamp(12px, 2vh, 20px);
-        padding-top: clamp(12px, 2vh, 20px);
+        gap: 12px 24px;
+        margin-top: clamp(24px, 4vh, 40px);
+        padding-top: clamp(16px, 2.5vh, 28px);
         border-top: 1px solid $color-line;
         @include font-primary(400);
         font-size: 11px;
+        line-height: 1.6;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: $color-text-muted;
     }
-}
 
-// Десктоп: информация 40%, шоурум 60%
-@media (min-width: 1024px), (min-width: 641px) and (max-height: 640px) {
-    .contacts {
+    @media (min-width: 841px) {
         &__grid {
-            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
         }
     }
-}
 
-// Телефон: компактная шапка и плотные отступы
-@media (max-width: 640px) {
-    .contacts {
-        &__container {
-            padding-block: clamp(16px, 3.5vh, 26px);
-        }
-
+    @media (max-width: 640px) {
         &__heading {
-            margin-bottom: 14px;
-        }
-
-        &__note {
-            display: none;
+            grid-template-columns: auto minmax(0, 1fr);
+            column-gap: 12px;
+            row-gap: 6px;
+            margin-bottom: 32px;
         }
 
         &__title {
-            font-size: clamp(22px, 6.5vw, 30px);
+            font-size: clamp(34px, 9vw, 48px);
+        }
+
+        &__note {
+            grid-column: 2;
+            white-space: normal;
+        }
+
+        &__container {
+            padding-block: 56px;
+        }
+
+        &__grid {
+            gap: 32px;
         }
 
         &__item-icon {
@@ -270,75 +287,11 @@
 
         &__bottom {
             font-size: 10px;
-            gap: 12px;
-
-            span:last-child {
-                display: none;
-            }
-        }
-    }
-}
-
-// На коротких экранах уменьшаем отступы, сохраняя место для карты.
-@media (max-height: 640px) {
-    .contacts {
-        &__container {
-            padding-block: clamp(12px, 2vh, 18px);
-        }
-
-        &__heading {
-            margin-bottom: 8px;
-        }
-
-        &__title {
-            font-size: clamp(18px, 2vw + 2vh, 28px);
-        }
-
-        &__note {
-            font-size: 11px;
-        }
-
-        &__grid {
-            gap: 16px;
-        }
-
-        &__bottom {
-            display: none;
-        }
-
-        &__info {
-            gap: 12px;
-        }
-
-        &__list {
-            gap: 10px;
-        }
-
-        &__item-icon {
-            width: 34px;
-            height: 34px;
-
-            svg {
-                width: 15px;
-                height: 15px;
-            }
-        }
-
-        &__hint {
-            display: none;
-        }
-
-        &__showroom {
-            gap: 10px;
-            padding: 14px;
-        }
-
-        &__showroom-desc {
-            font-size: 12px;
+            letter-spacing: 0.1em;
         }
 
         &__map {
-            min-height: 120px;
+            min-height: 240px;
         }
     }
 }
