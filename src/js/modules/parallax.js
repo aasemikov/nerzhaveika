@@ -11,6 +11,17 @@ export const initParallax = () => {
     let previousY = null;
     let hasTransforms = false;
 
+    const resetTransforms = () => {
+        if (!hasTransforms) return;
+
+        media?.style.removeProperty('translate');
+        overlay?.style.removeProperty('translate');
+        content?.style.removeProperty('translate');
+        content?.style.removeProperty('opacity');
+        previousY = null;
+        hasTransforms = false;
+    };
+
     return {
         measure() {
             height = hero.offsetHeight;
@@ -18,6 +29,11 @@ export const initParallax = () => {
         },
 
         update(scrollY) {
+            if (height > window.innerHeight) {
+                resetTransforms();
+                return;
+            }
+
             const y = Math.max(0, scrollY);
             if (y >= height || y === previousY) return;
 
@@ -32,15 +48,6 @@ export const initParallax = () => {
             hasTransforms = true;
         },
 
-        reset() {
-            if (!hasTransforms) return;
-
-            media?.style.removeProperty('translate');
-            overlay?.style.removeProperty('translate');
-            content?.style.removeProperty('translate');
-            content?.style.removeProperty('opacity');
-            previousY = null;
-            hasTransforms = false;
-        }
+        reset: resetTransforms
     };
 };

@@ -95,7 +95,7 @@
     &__title {
         @include font-heading;
         margin: 0;
-        font-size: clamp(34px, 9.2vw, 210px);
+        font-size: clamp(30px, 9.2vw, 132px);
         line-height: 0.98;
         letter-spacing: -0.03em;
         text-transform: uppercase;
@@ -207,16 +207,132 @@
 
 @media (max-width: 640px) {
     .hero {
+        &__content {
+            padding-top: calc(#{$header-height} + 16px);
+            padding-bottom: 20px;
+        }
+
+        &__eyebrow {
+            gap: 10px;
+            font-size: clamp(11px, 3.2vw, 13px);
+            letter-spacing: clamp(0.08em, 0.9vw, 0.25em);
+
+            &::before {
+                width: 28px;
+            }
+        }
+
         &__meta {
             display: none;
         }
 
         &__title {
-            font-size: clamp(30px, 10.4vw, 56px);
+            font-size: clamp(28px, min(8vw, 7.5vh), 56px);
+        }
+
+        &__subtitle {
+            margin-top: clamp(12px, 2vh, 18px);
+            font-size: clamp(13px, 3.8vw, 15px);
+            line-height: 1.55;
+        }
+
+        &__actions {
+            gap: 10px;
+            margin-top: clamp(18px, 3.5vh, 28px);
+
+            .btn {
+                min-height: 44px;
+                padding: 12px 22px;
+                font-size: clamp(11px, 3vw, 12px);
+                letter-spacing: 0.1em;
+            }
         }
 
         &__bottom {
-            justify-content: flex-start;
+            gap: 12px;
+            padding-top: 16px;
+        }
+
+        &__scroll {
+            gap: 10px;
+            font-size: 11px;
+            letter-spacing: 0.16em;
+        }
+
+        &__scroll-line {
+            width: 32px;
+        }
+    }
+}
+
+@media (max-width: 960px) and (max-height: 500px) {
+    .hero {
+        height: auto;
+        min-height: 100svh;
+
+        &__content {
+            height: auto;
+            min-height: 100svh;
+            padding-top: calc(#{$header-height} + 8px);
+            padding-bottom: 8px;
+        }
+
+        &__inner {
+            justify-content: center;
+        }
+
+        &__eyebrow {
+            gap: 8px;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+
+            &::before {
+                width: 24px;
+            }
+        }
+
+        &__title {
+            font-size: clamp(28px, 6vw, 48px);
+        }
+
+        &__subtitle {
+            max-width: 500px;
+            margin-top: 8px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        &__actions {
+            gap: 8px;
+            margin-top: 12px;
+
+            .btn {
+                min-height: 44px;
+                padding: 10px 18px;
+                font-size: 11px;
+                letter-spacing: 0.08em;
+            }
+        }
+
+        &__bottom {
+            gap: 8px;
+            padding-top: 10px;
+        }
+
+        &__meta {
+            gap: 8px;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+        }
+
+        &__scroll {
+            gap: 8px;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+        }
+
+        &__scroll-line {
+            width: 24px;
         }
     }
 }

@@ -9,24 +9,17 @@
     border-top: 1px solid $color-line;
 
     &__container {
-        @include container;
+        @include section-container;
         width: 100%;
-        padding-block: clamp(56px, 9vh, 120px);
     }
 
     // ── Шапка секции ─────────────────────────────────────────────
     &__heading {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        align-items: baseline;
-        gap: clamp(12px, 2.5vw, 36px);
-        margin-bottom: clamp(32px, 5vh, 64px);
-        padding-bottom: clamp(16px, 2.5vh, 28px);
-        border-bottom: 1px solid $color-line;
+        @include section-heading-layout(clamp(32px, 5vh, 64px), $bordered: true, $baseline: true);
     }
 
     &__title {
-        font-size: clamp(34px, 5vw, 72px);
+        @include section-heading-title;
     }
 
     // ── Интро: история + фотополоса ─────────────────────────────
@@ -280,22 +273,15 @@
 
     @media (max-width: 640px) {
         &__heading {
-            grid-template-columns: auto minmax(0, 1fr);
-            column-gap: 12px;
-            row-gap: 6px;
+            @include section-heading-mobile;
         }
 
         &__title {
-            font-size: clamp(34px, 9vw, 48px);
-        }
-
-        &__note {
-            grid-column: 2;
-            white-space: normal;
+            @include section-heading-title-mobile;
         }
 
         &__container {
-            padding-block: 56px;
+            @include section-container(56px);
         }
 
         &__intro {

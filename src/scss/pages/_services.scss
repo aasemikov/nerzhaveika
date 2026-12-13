@@ -8,19 +8,15 @@
     border-top: 1px solid $color-line;
 
     &__container {
-        @include container;
-        padding-block: clamp(56px, 9vh, 120px);
+        @include section-container;
     }
 
     &__heading {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: clamp(12px, 2.5vw, 36px);
-        margin-bottom: clamp(22px, 3vw, 40px);
+        @include section-heading-layout(clamp(22px, 3vw, 40px));
     }
 
     &__title {
-        font-size: clamp(34px, 5vw, 72px);
+        @include section-heading-title;
     }
 
     &__composition {
@@ -277,13 +273,7 @@
 
     @media (max-width: 640px) {
         &__heading {
-            grid-template-columns: auto minmax(0, 1fr);
-            row-gap: 6px;
-        }
-
-        &__note {
-            grid-column: 2;
-            white-space: normal;
+            @include section-heading-mobile;
         }
 
         &__cta {

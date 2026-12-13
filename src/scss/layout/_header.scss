@@ -2,19 +2,34 @@
 @use '../abstracts/mixins' as *;
 
 .header {
+    --header-glass-background: rgba(10, 12, 14, 0.68);
+    --header-glass-backdrop: blur(18px) saturate(140%);
+
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 100;
-    border-bottom: 1px solid transparent;
-    transition:
-        background-color $transition,
-        border-color $transition,
-        backdrop-filter $transition,
-        -webkit-backdrop-filter $transition;
+    isolation: isolate;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-bottom: 1px solid transparent;
+        background-color: transparent;
+        pointer-events: none;
+        transition:
+            background-color $transition,
+            border-color $transition,
+            backdrop-filter $transition,
+            -webkit-backdrop-filter $transition;
+    }
 
     &__container {
+        position: relative;
+        z-index: 1;
         @include container;
         display: flex;
         align-items: center;
@@ -98,11 +113,14 @@
     }
 
     &__burger {
+        --burger-line-height: 2px;
+        --burger-line-gap: 6px;
+
         display: none;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: var(--burger-line-gap);
         width: 44px;
         height: 44px;
         padding: 0;
@@ -113,7 +131,7 @@
         span {
             display: block;
             width: 24px;
-            height: 2px;
+            height: var(--burger-line-height);
             border-radius: 2px;
             background: $color-text;
             transition: transform $transition, opacity $transition;
@@ -122,7 +140,7 @@
 
     &--menu-open &__burger {
         span:nth-child(1) {
-            transform: translateY(4px) rotate(45deg);
+            transform: translateY(calc(var(--burger-line-height) + var(--burger-line-gap))) rotate(45deg);
         }
 
         span:nth-child(2) {
@@ -130,7 +148,7 @@
         }
 
         span:nth-child(3) {
-            transform: translateY(-4px) rotate(-45deg);
+            transform: translateY(calc(0px - var(--burger-line-height) - var(--burger-line-gap))) rotate(-45deg);
         }
     }
 
@@ -140,14 +158,15 @@
         top: 100%;
         left: 0;
         right: 0;
+        z-index: 1;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: 22px;
         padding: 28px $container-pad 40px;
-        background-color: rgba(8, 10, 12, 0.96);
-        -webkit-backdrop-filter: blur(24px) saturate(140%);
-        backdrop-filter: blur(24px) saturate(140%);
+        background-color: var(--header-glass-background);
+        -webkit-backdrop-filter: var(--header-glass-backdrop);
+        backdrop-filter: var(--header-glass-backdrop);
         border-bottom: 1px solid $color-line;
         max-height: calc(100vh - #{$header-height});
         max-height: calc(100dvh - #{$header-height});
@@ -187,12 +206,17 @@
         transform: translateY(0);
     }
 
-    &--floating {
-        background-color: rgba(10, 12, 14, 0.78);
-        -webkit-backdrop-filter: blur(18px) saturate(140%);
-        backdrop-filter: blur(18px) saturate(140%);
-        border-bottom-color: $color-line;
+    &--floating,
+    &--menu-open {
+        &::before {
+            background-color: var(--header-glass-background);
+            -webkit-backdrop-filter: var(--header-glass-backdrop);
+            backdrop-filter: var(--header-glass-backdrop);
+            border-bottom-color: $color-line;
+        }
+    }
 
+    &--floating {
         .header__container {
             height: $header-height-scrolled;
         }
@@ -237,5 +261,12 @@
                 }
             }
         }
+    }
+}
+
+@media (max-width: 640px) {
+    .header__logo {
+        font-size: clamp(12px, 3.4vw, 14px);
+        letter-spacing: clamp(0.08em, 0.8vw, 0.2em);
     }
 }
