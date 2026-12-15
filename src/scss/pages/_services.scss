@@ -11,23 +11,11 @@
         @include section-container;
     }
 
-    &__heading {
-        @include section-heading-layout(clamp(22px, 3vw, 40px));
-    }
-
-    &__title {
-        @include section-heading-title;
-    }
-
     &__composition {
         display: grid;
         grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
         align-items: start;
         gap: clamp(24px, 3vw, 44px);
-    }
-
-    &__list {
-        border-top: 1px solid $color-ghost-border;
     }
 
     &__item {
@@ -140,25 +128,7 @@
     }
 
     &__technologies {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 16px;
-        margin-top: 16px;
-        padding-top: 12px;
-        border-top: 1px solid $color-line;
-        font-size: 13px;
-        line-height: 1.5;
-        color: $color-steel-light;
-
-        li::before {
-            content: '';
-            display: inline-block;
-            width: 4px;
-            height: 4px;
-            margin-inline-end: 8px;
-            vertical-align: middle;
-            background-color: $color-steel;
-        }
+        @include material-list;
     }
 
     &__visual {
@@ -272,10 +242,6 @@
     }
 
     @media (max-width: 640px) {
-        &__heading {
-            @include section-heading-mobile;
-        }
-
         &__cta {
             flex-direction: column;
             align-items: flex-start;

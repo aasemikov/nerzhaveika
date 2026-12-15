@@ -13,14 +13,6 @@
         width: 100%;
     }
 
-    &__heading {
-        @include section-heading-layout(clamp(32px, 5vh, 64px), $bordered: true, $baseline: true);
-    }
-
-    &__title {
-        @include section-heading-title;
-    }
-
     &__grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -245,19 +237,6 @@
     }
 
     @media (max-width: 640px) {
-        &__heading {
-            @include section-heading-mobile;
-            margin-bottom: 32px;
-        }
-
-        &__title {
-            @include section-heading-title-mobile;
-        }
-
-        &__container {
-            @include section-container(56px);
-        }
-
         &__grid {
             gap: 32px;
         }

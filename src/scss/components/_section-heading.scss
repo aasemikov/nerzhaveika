@@ -2,11 +2,13 @@
 @use '../abstracts/mixins' as *;
 
 .section-heading {
-    display: flex;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr);
     align-items: baseline;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
+    gap: clamp(12px, 2.5vw, 36px);
+    margin-bottom: clamp(32px, 5vh, 64px);
+    padding-bottom: clamp(16px, 2.5vh, 28px);
+    border-bottom: 1px solid $color-line;
 
     &__index {
         @include font-primary(500);
@@ -20,7 +22,8 @@
     &__title {
         @include font-heading;
         margin: 0;
-        font-size: clamp(26px, 2vw + 2.4vh, 48px);
+        font-size: clamp(34px, 5vw, 72px);
+        line-height: 1.08;
         text-transform: uppercase;
         letter-spacing: -0.02em;
         color: $color-text;
@@ -29,10 +32,26 @@
     &__note {
         @include font-primary(400);
         margin: 0;
-        font-size: 13px;
+        justify-self: end;
+        font-size: clamp(11px, 0.9vw, 13px);
+        line-height: 1.5;
         letter-spacing: 0.16em;
+        text-align: end;
         text-transform: uppercase;
         color: $color-text-muted;
-        white-space: nowrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .section-heading {
+        grid-template-columns: 24px minmax(0, 1fr);
+
+        &__note {
+            grid-column: 2;
+            justify-self: start;
+            max-width: 100%;
+            text-align: start;
+            white-space: normal;
+        }
     }
 }

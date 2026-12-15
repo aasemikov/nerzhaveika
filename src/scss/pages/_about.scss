@@ -14,14 +14,6 @@
     }
 
     // ── Шапка секции ─────────────────────────────────────────────
-    &__heading {
-        @include section-heading-layout(clamp(32px, 5vh, 64px), $bordered: true, $baseline: true);
-    }
-
-    &__title {
-        @include section-heading-title;
-    }
-
     // ── Интро: история + фотополоса ─────────────────────────────
     &__intro {
         display: grid;
@@ -272,18 +264,6 @@
     }
 
     @media (max-width: 640px) {
-        &__heading {
-            @include section-heading-mobile;
-        }
-
-        &__title {
-            @include section-heading-title-mobile;
-        }
-
-        &__container {
-            @include section-container(56px);
-        }
-
         &__intro {
             gap: 32px;
             margin-bottom: 48px;
