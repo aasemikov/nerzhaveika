@@ -3,17 +3,21 @@ import { $ } from '../utils/dom.js';
 const isSavingData = (connection) =>
     connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g';
 
-export const initVideoBackground = (reducedMotion) => {
+export const initVideoBackground = (reducedMotion, desktopPointer) => {
     const video = $('[data-hero-video]');
     const hero = video?.closest('.hero');
     if (!hero || !('IntersectionObserver' in window)) return;
 
     const connection = navigator.connection;
+    const narrowScreen = window.matchMedia('(max-width: 960px)');
+    let pageLoaded = document.readyState === 'complete';
     let heroInView = false;
-    let failed = false;
+
+    const allowVideo = () =>
+        !narrowScreen.matches && desktopPointer.matches && !reducedMotion.matches && !isSavingData(connection);
 
     const updatePlayback = () => {
-        if (reducedMotion.matches || isSavingData(connection)) {
+        if (!allowVideo()) {
             video.pause();
             video.classList.remove('hero__video--playing');
             if (video.hasAttribute('src')) {
@@ -23,7 +27,7 @@ export const initVideoBackground = (reducedMotion) => {
             return;
         }
 
-        if (document.hidden || !heroInView || failed) {
+        if (!pageLoaded || document.hidden || !heroInView || video.error) {
             video.pause();
             return;
         }
@@ -38,13 +42,12 @@ export const initVideoBackground = (reducedMotion) => {
     };
 
     video.addEventListener('playing', () => {
-        video.classList.add('hero__video--playing');
+        if (allowVideo() && !video.paused) video.classList.add('hero__video--playing');
     });
     video.addEventListener('pause', () => {
         video.classList.remove('hero__video--playing');
     });
     video.addEventListener('error', () => {
-        failed = true;
         video.classList.remove('hero__video--playing');
     });
 
@@ -55,7 +58,16 @@ export const initVideoBackground = (reducedMotion) => {
     }, { threshold: visibleThreshold });
 
     observer.observe(hero);
+    if (!pageLoaded) {
+        window.addEventListener('load', () => {
+            pageLoaded = true;
+            updatePlayback();
+        }, { once: true });
+    }
+
     document.addEventListener('visibilitychange', updatePlayback);
     reducedMotion.addEventListener('change', updatePlayback);
+    desktopPointer.addEventListener('change', updatePlayback);
+    narrowScreen.addEventListener('change', updatePlayback);
     connection?.addEventListener?.('change', updatePlayback);
 };

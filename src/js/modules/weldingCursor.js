@@ -202,8 +202,7 @@ const drawSeam = (context, seam, now) => {
     }
 };
 
-export const initWeldingCursor = (reducedMotion) => {
-    const desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+export const initWeldingCursor = (reducedMotion, desktopPointer) => {
     const root = document.documentElement;
     let pointerType = 'mouse';
     let activePointer;

@@ -10,6 +10,7 @@
 
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./css/main.css" />
+    <link rel="preload" as="image" href="./src/assets/images/hero-poster.webp" fetchpriority="high" />
 </head>
 
 <body>
@@ -343,24 +344,31 @@
 
                     <div class="services__visual">
                         <div class="services__media">
-                            <img class="services__image" src="./src/assets/images/hero-poster.webp"
-                                alt="Сварщик в защитной маске работает с металлической деталью" decoding="async"
-                                data-service-photo="kitchens" data-active />
-                            <img class="services__image" src="./src/assets/images/product-2.webp"
-                                alt="Моечные ванны из нержавеющей стали" decoding="async"
-                                data-service-photo="countertops" aria-hidden="true" />
-                            <img class="services__image" src="./src/assets/images/product-3.webp"
-                                alt="Гриль-зона из нержавеющей стали" decoding="async"
-                                data-service-photo="grills" aria-hidden="true" />
-                            <img class="services__image" src="./src/assets/images/product-1.webp"
-                                alt="Табурет из нержавеющей стали" decoding="async"
-                                data-service-photo="equipment" aria-hidden="true" />
-                            <img class="services__image" src="./src/assets/images/services-placeholder-5.jpg"
-                                alt="Сварочная дуга рядом со струбциной" decoding="async"
-                                data-service-photo="shelving" aria-hidden="true" />
-                            <img class="services__image" src="./src/assets/images/services-placeholder-6.jpg"
-                                alt="Рука сварщика со сварочной горелкой" decoding="async"
-                                data-service-photo="custom" aria-hidden="true" />
+                            <template data-services-photos>
+                                <img class="services__image" src="./src/assets/images/hero-poster.webp"
+                                    alt="Сварщик в защитной маске работает с металлической деталью" decoding="async"
+                                    data-service-photo="kitchens" aria-hidden="true" />
+                                <img class="services__image" src="./src/assets/images/product-2.webp"
+                                    alt="Моечные ванны из нержавеющей стали" decoding="async"
+                                    data-service-photo="countertops" aria-hidden="true" />
+                                <img class="services__image" src="./src/assets/images/product-3.webp"
+                                    alt="Гриль-зона из нержавеющей стали" decoding="async"
+                                    data-service-photo="grills" aria-hidden="true" />
+                                <img class="services__image" src="./src/assets/images/product-1.webp"
+                                    alt="Табурет из нержавеющей стали" decoding="async"
+                                    data-service-photo="equipment" aria-hidden="true" />
+                                <img class="services__image" src="./src/assets/images/services-placeholder-5.jpg"
+                                    alt="Сварочная дуга рядом со струбциной" decoding="async"
+                                    data-service-photo="shelving" aria-hidden="true" />
+                                <img class="services__image" src="./src/assets/images/services-placeholder-6.jpg"
+                                    alt="Рука сварщика со сварочной горелкой" decoding="async"
+                                    data-service-photo="custom" aria-hidden="true" />
+                            </template>
+                            <noscript>
+                                <img class="services__image" src="./src/assets/images/hero-poster.webp"
+                                    alt="Сварщик в защитной маске работает с металлической деталью" decoding="async"
+                                    data-active />
+                            </noscript>
                         </div>
                     </div>
                 </div>
