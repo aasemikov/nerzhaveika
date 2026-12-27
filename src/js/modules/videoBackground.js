@@ -3,18 +3,17 @@ import { $ } from '../utils/dom.js';
 const isSavingData = (connection) =>
     connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g';
 
-export const initVideoBackground = (reducedMotion, desktopPointer) => {
+export const initVideoBackground = (reducedMotion, desktopLayout) => {
     const video = $('[data-hero-video]');
     const hero = video?.closest('.hero');
     if (!hero || !('IntersectionObserver' in window)) return;
 
     const connection = navigator.connection;
-    const narrowScreen = window.matchMedia('(max-width: 960px)');
     let pageLoaded = document.readyState === 'complete';
     let heroInView = false;
 
     const allowVideo = () =>
-        !narrowScreen.matches && desktopPointer.matches && !reducedMotion.matches && !isSavingData(connection);
+        desktopLayout.matches && !reducedMotion.matches && !isSavingData(connection);
 
     const updatePlayback = () => {
         if (!allowVideo()) {
@@ -67,7 +66,6 @@ export const initVideoBackground = (reducedMotion, desktopPointer) => {
 
     document.addEventListener('visibilitychange', updatePlayback);
     reducedMotion.addEventListener('change', updatePlayback);
-    desktopPointer.addEventListener('change', updatePlayback);
-    narrowScreen.addEventListener('change', updatePlayback);
+    desktopLayout.addEventListener('change', updatePlayback);
     connection?.addEventListener?.('change', updatePlayback);
 };

@@ -5,6 +5,7 @@ import { initScrollEffects } from './modules/scrollEffects.js';
 import { initVideoBackground } from './modules/videoBackground.js';
 import { initWorksCarousel } from './modules/worksCarousel.js';
 import { initServicesCatalog } from './modules/servicesCatalog.js';
+import { initContactsMap } from './modules/contactsMap.js';
 
 const loadWeldingCursor = (reducedMotion, desktopPointer) => {
     const loadWhenSupported = () => {
@@ -27,14 +28,17 @@ const loadWeldingCursor = (reducedMotion, desktopPointer) => {
 
 const init = () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const pointerQuery = '(hover: hover) and (pointer: fine)';
+    const desktopPointer = window.matchMedia(pointerQuery);
+    const desktopLayout = window.matchMedia(`(width > 960px) and ${pointerQuery}`);
 
     initMobileMenu();
     initReveal();
-    initScrollEffects(reducedMotion);
-    initVideoBackground(reducedMotion, desktopPointer);
+    initScrollEffects(reducedMotion, desktopLayout);
+    initVideoBackground(reducedMotion, desktopLayout);
     initWorksCarousel(reducedMotion);
     initServicesCatalog();
+    initContactsMap(desktopLayout);
     loadWeldingCursor(reducedMotion, desktopPointer);
 };
 

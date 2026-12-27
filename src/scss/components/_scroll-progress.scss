@@ -26,10 +26,15 @@
                 #9aa5b0 86%,
                 #ffffff 100%);
         background-size: 200% auto;
-        animation: title-shine 14s linear infinite;
         box-shadow: 0 0 12px rgba(244, 246, 248, 0.4),
             0 0 24px rgba(154, 165, 176, 0.3);
         will-change: transform;
+    }
+
+    @media (width > 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        &__bar {
+            animation: title-shine 14s linear infinite;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

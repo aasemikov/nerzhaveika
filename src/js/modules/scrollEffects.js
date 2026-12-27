@@ -2,7 +2,7 @@ import { initParallax } from './parallax.js';
 import { initScrollProgress } from './scrollProgress.js';
 import { initStickyHeader } from './stickyHeader.js';
 
-export const initScrollEffects = (reducedMotion) => {
+export const initScrollEffects = (reducedMotion, desktopLayout) => {
     const updateHeader = initStickyHeader();
     const updateProgress = initScrollProgress();
     const parallax = initParallax();
@@ -14,19 +14,21 @@ export const initScrollEffects = (reducedMotion) => {
     const update = () => {
         frame = null;
         const scrollY = window.scrollY;
+        const animateParallax = desktopLayout.matches && !reducedMotion.matches;
 
         if (needsMeasurement) {
             scrollRange = root.scrollHeight - root.clientHeight;
-            parallax?.measure();
+            if (animateParallax) parallax?.measure();
             needsMeasurement = false;
         }
 
         updateHeader?.(scrollY);
-        if (reducedMotion.matches) {
-            parallax?.reset();
-        } else {
-            updateProgress(scrollY, scrollRange);
+        if (!reducedMotion.matches) updateProgress(scrollY, scrollRange);
+
+        if (animateParallax) {
             parallax?.update(scrollY);
+        } else {
+            parallax?.reset();
         }
     };
 
@@ -43,7 +45,8 @@ export const initScrollEffects = (reducedMotion) => {
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', invalidateMeasurements, { passive: true });
-    reducedMotion.addEventListener('change', schedule);
+    reducedMotion.addEventListener('change', invalidateMeasurements);
+    desktopLayout.addEventListener('change', invalidateMeasurements);
 
     if ('ResizeObserver' in window) {
         const observer = new ResizeObserver(invalidateMeasurements);
