@@ -2,8 +2,7 @@
 @use '../abstracts/mixins' as *;
 
 .header {
-    --header-glass-background: rgba(10, 12, 14, 0.68);
-    --header-glass-backdrop: blur(18px) saturate(140%);
+    --header-glass-background: rgba(10, 12, 14, 0.82);
 
     position: fixed;
     top: 0;
@@ -22,9 +21,7 @@
         pointer-events: none;
         transition:
             background-color $transition,
-            border-color $transition,
-            backdrop-filter $transition,
-            -webkit-backdrop-filter $transition;
+            border-color $transition;
     }
 
     &__container {
@@ -165,8 +162,6 @@
         gap: 22px;
         padding: 28px $container-pad 40px;
         background-color: var(--header-glass-background);
-        -webkit-backdrop-filter: var(--header-glass-backdrop);
-        backdrop-filter: var(--header-glass-backdrop);
         border-bottom: 1px solid $color-line;
         max-height: calc(100vh - #{$header-height});
         max-height: calc(100dvh - #{$header-height});
@@ -210,8 +205,6 @@
     &--menu-open {
         &::before {
             background-color: var(--header-glass-background);
-            -webkit-backdrop-filter: var(--header-glass-backdrop);
-            backdrop-filter: var(--header-glass-backdrop);
             border-bottom-color: $color-line;
         }
     }
