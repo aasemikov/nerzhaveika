@@ -5,7 +5,6 @@ import { initScrollEffects } from './modules/scrollEffects.js';
 import { initVideoBackground } from './modules/videoBackground.js';
 import { initWorksCarousel } from './modules/worksCarousel.js';
 import { initServicesCatalog } from './modules/servicesCatalog.js';
-import { initContactsMap } from './modules/contactsMap.js';
 
 const loadWeldingCursor = (reducedMotion, desktopPointer) => {
     const loadWhenSupported = () => {
@@ -38,7 +37,6 @@ const init = () => {
     initVideoBackground(reducedMotion, desktopLayout);
     initWorksCarousel(reducedMotion);
     initServicesCatalog();
-    initContactsMap(desktopLayout);
     loadWeldingCursor(reducedMotion, desktopPointer);
 };
 

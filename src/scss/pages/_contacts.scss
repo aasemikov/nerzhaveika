@@ -182,24 +182,6 @@
         filter: saturate(0.55) contrast(1.12) brightness(0.94);
     }
 
-    &__map-load {
-        position: absolute;
-        inset: 0;
-        width: fit-content;
-        height: fit-content;
-        max-width: calc(100% - 20px);
-        margin: auto;
-
-        &[hidden] {
-            display: none;
-        }
-
-        &:focus-visible {
-            outline: 2px solid $color-steel-light;
-            outline-offset: 4px;
-        }
-    }
-
     &__map-link {
         position: absolute;
         right: 10px;
@@ -246,6 +228,13 @@
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: $color-text-muted;
+    }
+
+    @media (pointer: coarse) {
+        &__map-frame {
+            // Свайп над картой продолжает прокручивать страницу.
+            pointer-events: none;
+        }
     }
 
     @media (min-width: 841px) {
